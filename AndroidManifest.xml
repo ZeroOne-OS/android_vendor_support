@@ -16,7 +16,7 @@
 -->
 
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="org.derpfest.support">
+    package="org.zeroone.support">
 
     <uses-sdk
         android:minSdkVersion="27" />
