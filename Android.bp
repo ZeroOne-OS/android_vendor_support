@@ -37,3 +37,29 @@ android_library {
     resource_dirs: ["res"],
 
 }
+
+android_library {
+    name: "ZeroOneExpressiveUI",
+    manifest: "expressive/AndroidManifest.xml",
+    optimize: {
+        enabled: false,
+    },
+    srcs: [
+        "expressive/src/**/*.kt",
+    ],
+    static_libs: [
+        "androidx.compose.animation_animation",
+        "androidx.compose.foundation_foundation",
+        "androidx.compose.foundation_foundation-layout",
+        "androidx.compose.material3_material3",
+        "androidx.compose.material_material-icons-extended",
+        "androidx.compose.runtime_runtime",
+        "androidx.compose.ui_ui",
+        "androidx.core_core",
+        "androidx.lifecycle_lifecycle-runtime-compose",
+        "kotlin-stdlib",
+    ],
+    kotlincflags: [
+        "-Xjvm-default=all",
+    ],
+}
