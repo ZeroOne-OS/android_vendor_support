@@ -41,6 +41,7 @@ android_library {
 android_library {
     name: "ZeroOneExpressiveUI",
     manifest: "expressive/AndroidManifest.xml",
+    resource_dirs: [],
     optimize: {
         enabled: false,
     },
