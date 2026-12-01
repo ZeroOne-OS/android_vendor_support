@@ -67,12 +67,13 @@ private fun ensureContrast(fg: Color, bg: Color, minRatio: Float = 4.5f): Color 
     return target
 }
 
-private fun hueShift(color: Color, degrees: Float, satScale: Float = 1f): Color {
-    val hsl = FloatArray(3)
-    ColorUtils.colorToHSL(color.toArgb(), hsl)
-    hsl[0] = (hsl[0] + degrees % 360f + 360f) % 360f
-    hsl[1] = (hsl[1] * satScale).coerceIn(0.18f, 0.72f)
-    return Color(ColorUtils.HSLToColor(hsl))
+private fun hslColor(hue: Float, saturation: Float, lightness: Float): Color {
+    val h = ((hue % 360f) + 360f) % 360f
+    return Color(
+        ColorUtils.HSLToColor(
+            floatArrayOf(h, saturation.coerceIn(0f, 1f), lightness.coerceIn(0f, 1f)),
+        ),
+    )
 }
 
 private fun harmonizeTone(
@@ -82,21 +83,50 @@ private fun harmonizeTone(
     hueDelta: Float,
     isDark: Boolean,
 ): TonePair {
-    val container = if (hueDelta == 0f) {
-        baseContainer
+    val containerHsl = FloatArray(3)
+    val accentHsl = FloatArray(3)
+    ColorUtils.colorToHSL(baseContainer.toArgb(), containerHsl)
+    ColorUtils.colorToHSL(baseAccent.toArgb(), accentHsl)
+
+    // Derive a single cohesive Monet hue for this role and normalize lightness/saturation so
+    // high-luminance tertiary/coral Monet containers never turn into glaring pastel cards in
+    // dark mode or blend into their own cookie icon badges and status chips.
+    val baseHue = if (accentHsl[1] > 0.08f) accentHsl[0] else containerHsl[0]
+    val hue = ((baseHue + hueDelta) % 360f + 360f) % 360f
+
+    val container: Color
+    val badge: Color
+    val accent: Color
+    val rawOnContainer: Color
+    val rawOnBadge: Color
+
+    if (isDark) {
+        val sat = maxOf(containerHsl[1], accentHsl[1] * 0.68f).coerceIn(0.24f, 0.44f)
+        val light = containerHsl[2].coerceIn(0.19f, 0.24f)
+        container = hslColor(hue, sat, light)
+        badge = hslColor(
+            hue = hue,
+            saturation = (sat + 0.06f).coerceIn(0.28f, 0.54f),
+            lightness = (light + 0.13f).coerceIn(0.32f, 0.39f),
+        )
+        accent = hslColor(hue, (sat + 0.18f).coerceIn(0.42f, 0.72f), 0.78f)
+        rawOnContainer = hslColor(hue, 0.32f, 0.94f)
+        rawOnBadge = hslColor(hue, 0.38f, 0.96f)
     } else {
-        hueShift(baseContainer, hueDelta, satScale = if (isDark) 0.92f else 1.05f)
+        val sat = maxOf(containerHsl[1], accentHsl[1] * 0.72f).coerceIn(0.30f, 0.56f)
+        val light = containerHsl[2].coerceIn(0.86f, 0.90f)
+        container = hslColor(hue, sat, light)
+        badge = lerp(container, Color.White, 0.74f)
+        accent = hslColor(hue, (sat + 0.18f).coerceIn(0.48f, 0.76f), 0.36f)
+        val onHsl = FloatArray(3)
+        ColorUtils.colorToHSL(baseOnContainer.toArgb(), onHsl)
+        rawOnContainer = hslColor(hue, onHsl[1].coerceIn(0.35f, 0.62f), 0.17f)
+        rawOnBadge = accent
     }
-    val accent = if (hueDelta == 0f) baseAccent else hueShift(baseAccent, hueDelta)
-    val rawOn = if (hueDelta == 0f) baseOnContainer else hueShift(baseOnContainer, hueDelta)
-    val onContainer = ensureContrast(rawOn, container, minRatio = 7.0f)
+
+    val onContainer = ensureContrast(rawOnContainer, container, minRatio = 7.0f)
     val supporting = ensureContrast(onContainer.copy(alpha = 0.78f), container, minRatio = 4.5f)
-    val badge = if (isDark) {
-        lerp(container, accent, 0.28f)
-    } else {
-        lerp(container, Color.White, 0.46f)
-    }
-    val onBadge = ensureContrast(accent, badge, minRatio = 4.5f)
+    val onBadge = ensureContrast(rawOnBadge, badge, minRatio = 4.5f)
     return TonePair(
         container = container,
         onContainer = onContainer,

@@ -13,6 +13,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -76,6 +77,12 @@ fun connectedItemShape(
 }
 
 @Composable
+private fun connectedSurfaceColor(): Color {
+    val colors = MaterialTheme.colorScheme
+    return if (isSystemInDarkTheme()) colors.surfaceContainerHigh else colors.surfaceContainerLowest
+}
+
+@Composable
 fun ExpressiveSectionLabel(
     text: String,
     modifier: Modifier = Modifier,
@@ -87,7 +94,7 @@ fun ExpressiveSectionLabel(
         color = color,
         maxLines = 1,
         overflow = TextOverflow.Ellipsis,
-        modifier = modifier.padding(start = 12.dp, top = 8.dp, bottom = 6.dp),
+        modifier = modifier.padding(start = 12.dp, top = 10.dp, bottom = 8.dp),
     )
 }
 
@@ -161,8 +168,11 @@ fun ConnectedNavRow(
 ) {
     val haptic = rememberHaptic()
     val colors = MaterialTheme.colorScheme
+    val isDark = isSystemInDarkTheme()
     val tonePair = rememberTonePair(tone)
     val shape = connectedItemShape(index, count)
+    val badgeBg = if (isDark) tonePair.badge else tonePair.container
+    val badgeFg = if (isDark) tonePair.onBadge else tonePair.onContainer
 
     Surface(
         modifier = modifier
@@ -190,7 +200,7 @@ fun ConnectedNavRow(
                 }
             },
         shape = shape,
-        color = colors.surfaceContainerLowest,
+        color = connectedSurfaceColor(),
     ) {
         Row(
             modifier = Modifier
@@ -202,8 +212,8 @@ fun ConnectedNavRow(
             if (icon != null) {
                 CookieIconBadge(
                     icon = icon,
-                    containerColor = tonePair.container,
-                    iconTint = tonePair.onContainer,
+                    containerColor = badgeBg,
+                    iconTint = badgeFg,
                     lobes = tone.cookieLobes,
                     size = 40.dp,
                     iconSize = 20.dp,
@@ -224,8 +234,8 @@ fun ConnectedNavRow(
                         Spacer(Modifier.width(8.dp))
                         ExpressiveChip(
                             label = badge,
-                            containerColor = tonePair.container,
-                            contentColor = tonePair.onContainer,
+                            containerColor = badgeBg,
+                            contentColor = badgeFg,
                         )
                     }
                 }
@@ -273,8 +283,12 @@ fun ConnectedSwitchRow(
 ) {
     val haptic = rememberHaptic()
     val colors = MaterialTheme.colorScheme
+    val isDark = isSystemInDarkTheme()
     val tonePair = rememberTonePair(tone)
     val shape = connectedItemShape(index, count)
+    val badgeBg = if (isDark) tonePair.badge else tonePair.container
+    val badgeFg = if (isDark) tonePair.onBadge else tonePair.onContainer
+    val inactiveBadgeBg = if (isDark) colors.surfaceContainerHighest else colors.surfaceContainerHigh
     val toggle = { next: Boolean ->
         haptic(if (next) Haptic.TOGGLE_ON else Haptic.TOGGLE_OFF)
         onCheckedChange(next)
@@ -284,7 +298,7 @@ fun ConnectedSwitchRow(
         onClick = { toggle(!checked) },
         enabled = enabled,
         shape = shape,
-        color = colors.surfaceContainerLowest,
+        color = connectedSurfaceColor(),
         modifier = modifier
             .fillMaxWidth()
             .alpha(if (enabled) 1f else 0.48f)
@@ -300,8 +314,8 @@ fun ConnectedSwitchRow(
             if (icon != null) {
                 CookieIconBadge(
                     icon = icon,
-                    containerColor = if (checked && enabled) tonePair.container else colors.surfaceContainerHigh,
-                    iconTint = if (checked && enabled) tonePair.onContainer else colors.onSurfaceVariant,
+                    containerColor = if (checked && enabled) badgeBg else inactiveBadgeBg,
+                    iconTint = if (checked && enabled) badgeFg else colors.onSurfaceVariant,
                     lobes = tone.cookieLobes,
                     size = 40.dp,
                     iconSize = 20.dp,
@@ -399,8 +413,9 @@ fun ExpressiveQuickTile(
         idleRadius = 28.dp,
         activeRadius = 18.dp,
     )
+    val inactiveSurface = connectedSurfaceColor()
     val bg by animateColorAsState(
-        targetValue = if (active && enabled) colors.primary else colors.surfaceContainerLowest,
+        targetValue = if (active && enabled) colors.primary else inactiveSurface,
         animationSpec = expressiveSpring(animationsEnabled),
         label = "quick_tile_bg",
     )
