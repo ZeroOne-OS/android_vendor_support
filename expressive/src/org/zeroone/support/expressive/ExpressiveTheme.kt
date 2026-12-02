@@ -218,6 +218,30 @@ fun rememberAnimationsEnabled(): Boolean {
     return enabled
 }
 
+@Composable
+fun rememberIconBadgeStyle(): IconBadgeShape {
+    val context = LocalContext.current
+    var style by remember(context) { mutableStateOf(IconBadgeShape.read(context)) }
+    DisposableEffect(context) {
+        val observer = object : ContentObserver(Handler(Looper.getMainLooper())) {
+            override fun onChange(selfChange: Boolean) {
+                style = IconBadgeShape.read(context)
+            }
+        }
+        runCatching {
+            context.contentResolver.registerContentObserver(
+                Settings.System.getUriFor(KEY_ICON_BADGE_SHAPE),
+                false,
+                observer,
+            )
+        }
+        onDispose {
+            runCatching { context.contentResolver.unregisterContentObserver(observer) }
+        }
+    }
+    return style
+}
+
 @OptIn(ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun ZeroOneExpressiveTheme(
@@ -226,6 +250,7 @@ fun ZeroOneExpressiveTheme(
 ) {
     val context = LocalContext.current
     val animationsEnabled = rememberAnimationsEnabled()
+    val iconBadgeShape = rememberIconBadgeStyle()
     val colorScheme = remember(context, darkTheme) {
         runCatching {
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
@@ -234,7 +259,10 @@ fun ZeroOneExpressiveTheme(
         }
     }
 
-    CompositionLocalProvider(LocalAnimationsEnabled provides animationsEnabled) {
+    CompositionLocalProvider(
+        LocalAnimationsEnabled provides animationsEnabled,
+        LocalIconBadgeShape provides iconBadgeShape,
+    ) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,
             motionScheme = MotionScheme.expressive(),
