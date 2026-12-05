@@ -30,6 +30,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -251,7 +252,8 @@ fun ZeroOneExpressiveTheme(
     val context = LocalContext.current
     val animationsEnabled = rememberAnimationsEnabled()
     val iconBadgeShape = rememberIconBadgeStyle()
-    val colorScheme = remember(context, darkTheme) {
+    val configuration = LocalConfiguration.current
+    val colorScheme = remember(context, configuration, darkTheme) {
         runCatching {
             if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }.getOrElse {
