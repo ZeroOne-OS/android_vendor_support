@@ -7,6 +7,7 @@ package org.zeroone.support.expressive
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.Rect
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.InsetDrawable
@@ -37,6 +38,8 @@ object ConnectedRowDrawable {
         outerRadiusDp: Float = 28f,
         innerRadiusDp: Float = 8f,
         gapDp: Float = 2f,
+        contentPaddingHorizontalDp: Float = 0f,
+        contentPaddingVerticalDp: Float = 0f,
     ): Drawable {
         val density = context.resources.displayMetrics.density
         val outer = outerRadiusDp * density
@@ -67,7 +70,28 @@ object ConnectedRowDrawable {
 
         val topInset = if (position == GroupPosition.FIRST || position == GroupPosition.SINGLE) halfGap * 2 else halfGap
         val bottomInset = if (position == GroupPosition.LAST || position == GroupPosition.SINGLE) halfGap * 2 else halfGap
-        return InsetDrawable(ripple, hInset, topInset, hInset, bottomInset)
+        val padH = (contentPaddingHorizontalDp * density).toInt()
+        val padV = (contentPaddingVerticalDp * density).toInt()
+        return if (padH > 0 || padV > 0) {
+            PaddedInsetDrawable(ripple, hInset, topInset, hInset, bottomInset, padH, padV)
+        } else {
+            InsetDrawable(ripple, hInset, topInset, hInset, bottomInset)
+        }
+    }
+
+    private class PaddedInsetDrawable(
+        drawable: Drawable,
+        insetLeft: Int,
+        insetTop: Int,
+        insetRight: Int,
+        insetBottom: Int,
+        private val padH: Int,
+        private val padV: Int,
+    ) : InsetDrawable(drawable, insetLeft, insetTop, insetRight, insetBottom) {
+        override fun getPadding(padding: Rect): Boolean {
+            padding.set(padH, padV, padH, padV)
+            return padH != 0 || padV != 0
+        }
     }
 
     @ColorInt
