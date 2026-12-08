@@ -10,7 +10,6 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.res.Configuration;
 import android.graphics.Color;
-import android.provider.Settings;
 import android.util.Log;
 import android.util.TypedValue;
 
@@ -23,6 +22,10 @@ import android.util.TypedValue;
  */
 public final class ZeroOnePalette {
     private static final String TAG = "ZeroOnePalette";
+    // Settings.ACTION_DARK_THEME_SETTINGS is not in the public SDK this library builds against;
+    // the Settings app still handles the action.
+    private static final String ACTION_DARK_THEME_SETTINGS =
+            "android.settings.DARK_THEME_SETTINGS";
 
     private ZeroOnePalette() {}
 
@@ -43,7 +46,7 @@ public final class ZeroOnePalette {
     /** Opens Settings > Dark theme, where Pure black is switched. */
     public static void openPureBlackSettings(Context context) {
         try {
-            context.startActivity(new Intent(Settings.ACTION_DARK_THEME_SETTINGS));
+            context.startActivity(new Intent(ACTION_DARK_THEME_SETTINGS));
         } catch (ActivityNotFoundException e) {
             Log.w(TAG, "No dark theme settings screen", e);
         }
