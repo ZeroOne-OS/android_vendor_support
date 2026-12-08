@@ -64,3 +64,11 @@ android_library {
         "-Xjvm-default=all",
     ],
 }
+
+// Shared color roles and layout helpers for the ZeroOne apps (Dialer, Contacts, Messaging,
+// Gallery). Plain Java against the public SDK so any of them can link it.
+java_library {
+    name: "ZeroOneAppStyle",
+    srcs: ["appstyle/src/**/*.java"],
+    sdk_version: "current",
+}
