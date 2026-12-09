@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: 2026 ZeroOne OS
+     SPDX-License-Identifier: Apache-2.0
+-->
+<resources>
+    <string name="config_bodyFontFamily" translatable="false">zo-hercules</string>
+    <string name="config_bodyFontFamilyMedium" translatable="false">zo-hercules</string>
+    <string name="config_headlineFontFamily" translatable="false">zo-hercules</string>
+    <string name="config_headlineFontFamilyMedium" translatable="false">zo-hercules</string>
+</resources>

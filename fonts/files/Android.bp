@@ -1,0 +1,1142 @@
+// SPDX-FileCopyrightText: 2026 ZeroOne OS
+// SPDX-License-Identifier: Apache-2.0
+
+// Generated from the Axion font pack. Each font keeps its own author's license.
+
+package {
+    default_applicable_licenses: ["Android-Apache-2.0"],
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_ACFilmstrip_ttf",
+    src: "ACFilmstrip.ttf",
+    filename: "ACFilmstrip.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Accuratist_ttf",
+    src: "Accuratist.ttf",
+    filename: "Accuratist.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Aclonica_ttf",
+    src: "Aclonica.ttf",
+    filename: "Aclonica.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_AlmonteSnow_ttf",
+    src: "AlmonteSnow.ttf",
+    filename: "AlmonteSnow.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_AlphaClouds_ttf",
+    src: "AlphaClouds.ttf",
+    filename: "AlphaClouds.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_AlphaFlowers_ttf",
+    src: "AlphaFlowers.ttf",
+    filename: "AlphaFlowers.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_AlphaWood_ttf",
+    src: "AlphaWood.ttf",
+    filename: "AlphaWood.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Amarante_ttf",
+    src: "Amarante.ttf",
+    filename: "Amarante.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Ampad3D2_ttf",
+    src: "Ampad3D2.ttf",
+    filename: "Ampad3D2.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_AtkinsonHyperlegible_Bold_ttf",
+    src: "AtkinsonHyperlegible-Bold.ttf",
+    filename: "AtkinsonHyperlegible-Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_AtkinsonHyperlegible_BoldItalic_ttf",
+    src: "AtkinsonHyperlegible-BoldItalic.ttf",
+    filename: "AtkinsonHyperlegible-BoldItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_AtkinsonHyperlegible_Italic_ttf",
+    src: "AtkinsonHyperlegible-Italic.ttf",
+    filename: "AtkinsonHyperlegible-Italic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_AtkinsonHyperlegible_Regular_ttf",
+    src: "AtkinsonHyperlegible-Regular.ttf",
+    filename: "AtkinsonHyperlegible-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Bariol_Regular_ttf",
+    src: "Bariol-Regular.ttf",
+    filename: "Bariol-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_BetsyFlanagan_ttf",
+    src: "BetsyFlanagan.ttf",
+    filename: "BetsyFlanagan.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_BigCheese_ttf",
+    src: "BigCheese.ttf",
+    filename: "BigCheese.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Brandayolq_ttf",
+    src: "Brandayolq.ttf",
+    filename: "Brandayolq.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_BudmoJiggler_ttf",
+    src: "BudmoJiggler.ttf",
+    filename: "BudmoJiggler.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_BunnyRabbits_ttf",
+    src: "BunnyRabbits.ttf",
+    filename: "BunnyRabbits.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_CFBadNews_ttf",
+    src: "CFBadNews.ttf",
+    filename: "CFBadNews.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_CFOneTwoTrees_ttf",
+    src: "CFOneTwoTrees.ttf",
+    filename: "CFOneTwoTrees.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_CRACKMAN_ttf",
+    src: "CRACKMAN.ttf",
+    filename: "CRACKMAN.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Cagliostro_Regular_ttf",
+    src: "Cagliostro-Regular.ttf",
+    filename: "Cagliostro-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Cat_ttf",
+    src: "Cat.ttf",
+    filename: "Cat.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Cocon_ttf",
+    src: "Cocon.ttf",
+    filename: "Cocon.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Comfortaa_ttf",
+    src: "Comfortaa.ttf",
+    filename: "Comfortaa.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Comic_Sans_ttf",
+    src: "Comic_Sans.ttf",
+    filename: "Comic_Sans.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Concentrate_ttf",
+    src: "Concentrate.ttf",
+    filename: "Concentrate.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_CookieRun_Bold_otf",
+    src: "CookieRun-Bold.otf",
+    filename: "CookieRun-Bold.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_CookieRun_Regular_otf",
+    src: "CookieRun-Regular.otf",
+    filename: "CookieRun-Regular.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Coolstory_Regular_ttf",
+    src: "Coolstory-Regular.ttf",
+    filename: "Coolstory-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_DiscoMidnight_ttf",
+    src: "DiscoMidnight.ttf",
+    filename: "DiscoMidnight.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_ELRIOTT2_ttf",
+    src: "ELRIOTT2.ttf",
+    filename: "ELRIOTT2.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_EasterBunny_ttf",
+    src: "EasterBunny.ttf",
+    filename: "EasterBunny.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_EditPoints_ttf",
+    src: "EditPoints.ttf",
+    filename: "EditPoints.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_EditPointsFilled_ttf",
+    src: "EditPointsFilled.ttf",
+    filename: "EditPointsFilled.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Exotwo_ttf",
+    src: "Exotwo.ttf",
+    filename: "Exotwo.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Fibography_ttf",
+    src: "Fibography.ttf",
+    filename: "Fibography.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Fifa_2018_ttf",
+    src: "Fifa_2018.ttf",
+    filename: "Fifa_2018.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Floorlight_ttf",
+    src: "Floorlight.ttf",
+    filename: "Floorlight.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Fucek_ttf",
+    src: "Fucek.ttf",
+    filename: "Fucek.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_GautsMotelUpperRight_ttf",
+    src: "GautsMotelUpperRight.ttf",
+    filename: "GautsMotelUpperRight.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_GoogleSans_Italic_ttf",
+    src: "GoogleSans-Italic.ttf",
+    filename: "GoogleSans-Italic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_GoogleSans_Regular_ttf",
+    src: "GoogleSans-Regular.ttf",
+    filename: "GoogleSans-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_GrandHotel_ttf",
+    src: "GrandHotel.ttf",
+    filename: "GrandHotel.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Hanged_ttf",
+    src: "Hanged.ttf",
+    filename: "Hanged.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_HarmonyOS_Sans_Italic_ttf",
+    src: "HarmonyOS-Sans-Italic.ttf",
+    filename: "HarmonyOS-Sans-Italic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_HarmonyOS_Sans_ttf",
+    src: "HarmonyOS-Sans.ttf",
+    filename: "HarmonyOS-Sans.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_HotSweat_ttf",
+    src: "HotSweat.ttf",
+    filename: "HotSweat.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Inter_Regular_ttf",
+    src: "Inter-Regular.ttf",
+    filename: "Inter-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_Bold_ttf",
+    src: "JetBrainsMono-Bold.ttf",
+    filename: "JetBrainsMono-Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_BoldItalic_ttf",
+    src: "JetBrainsMono-BoldItalic.ttf",
+    filename: "JetBrainsMono-BoldItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_ExtraBold_ttf",
+    src: "JetBrainsMono-ExtraBold.ttf",
+    filename: "JetBrainsMono-ExtraBold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_ExtraBoldItalic_ttf",
+    src: "JetBrainsMono-ExtraBoldItalic.ttf",
+    filename: "JetBrainsMono-ExtraBoldItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_ExtraLight_ttf",
+    src: "JetBrainsMono-ExtraLight.ttf",
+    filename: "JetBrainsMono-ExtraLight.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_ExtraLightItalic_ttf",
+    src: "JetBrainsMono-ExtraLightItalic.ttf",
+    filename: "JetBrainsMono-ExtraLightItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_Italic_ttf",
+    src: "JetBrainsMono-Italic.ttf",
+    filename: "JetBrainsMono-Italic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_Light_ttf",
+    src: "JetBrainsMono-Light.ttf",
+    filename: "JetBrainsMono-Light.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_LightItalic_ttf",
+    src: "JetBrainsMono-LightItalic.ttf",
+    filename: "JetBrainsMono-LightItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_Medium_ttf",
+    src: "JetBrainsMono-Medium.ttf",
+    filename: "JetBrainsMono-Medium.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_MediumItalic_ttf",
+    src: "JetBrainsMono-MediumItalic.ttf",
+    filename: "JetBrainsMono-MediumItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_Regular_ttf",
+    src: "JetBrainsMono-Regular.ttf",
+    filename: "JetBrainsMono-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_SemiBold_ttf",
+    src: "JetBrainsMono-SemiBold.ttf",
+    filename: "JetBrainsMono-SemiBold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_SemiBoldItalic_ttf",
+    src: "JetBrainsMono-SemiBoldItalic.ttf",
+    filename: "JetBrainsMono-SemiBoldItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_Thin_ttf",
+    src: "JetBrainsMono-Thin.ttf",
+    filename: "JetBrainsMono-Thin.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_JetBrainsMono_ThinItalic_ttf",
+    src: "JetBrainsMono-ThinItalic.ttf",
+    filename: "JetBrainsMono-ThinItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_KGOnlyHope_ttf",
+    src: "KGOnlyHope.ttf",
+    filename: "KGOnlyHope.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Karamuruh_ttf",
+    src: "Karamuruh.ttf",
+    filename: "Karamuruh.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Kingthings_ttf",
+    src: "Kingthings.ttf",
+    filename: "Kingthings.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_LMSClifford_ttf",
+    src: "LMSClifford.ttf",
+    filename: "LMSClifford.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Linotte_Bold_ttf",
+    src: "Linotte-Bold.ttf",
+    filename: "Linotte-Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Linotte_Light_ttf",
+    src: "Linotte-Light.ttf",
+    filename: "Linotte-Light.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Linotte_Regular_ttf",
+    src: "Linotte-Regular.ttf",
+    filename: "Linotte-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Linotte_SemiBold_ttf",
+    src: "Linotte-SemiBold.ttf",
+    filename: "Linotte-SemiBold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_LittleBunny_ttf",
+    src: "LittleBunny.ttf",
+    filename: "LittleBunny.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_LowerAtmosphere_ttf",
+    src: "LowerAtmosphere.ttf",
+    filename: "LowerAtmosphere.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MADE_Evolve_Sans_Bold_ttf",
+    src: "MADE_Evolve_Sans_Bold.ttf",
+    filename: "MADE_Evolve_Sans_Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MADE_Evolve_Sans_Bold_EVO_ttf",
+    src: "MADE_Evolve_Sans_Bold_EVO.ttf",
+    filename: "MADE_Evolve_Sans_Bold_EVO.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MADE_Evolve_Sans_Light_ttf",
+    src: "MADE_Evolve_Sans_Light.ttf",
+    filename: "MADE_Evolve_Sans_Light.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MADE_Evolve_Sans_Light_EVO_ttf",
+    src: "MADE_Evolve_Sans_Light_EVO.ttf",
+    filename: "MADE_Evolve_Sans_Light_EVO.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MADE_Evolve_Sans_Medium_ttf",
+    src: "MADE_Evolve_Sans_Medium.ttf",
+    filename: "MADE_Evolve_Sans_Medium.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MADE_Evolve_Sans_Medium_EVO_ttf",
+    src: "MADE_Evolve_Sans_Medium_EVO.ttf",
+    filename: "MADE_Evolve_Sans_Medium_EVO.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MADE_Evolve_Sans_Regular_ttf",
+    src: "MADE_Evolve_Sans_Regular.ttf",
+    filename: "MADE_Evolve_Sans_Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MADE_Evolve_Sans_Regular_EVO_ttf",
+    src: "MADE_Evolve_Sans_Regular_EVO.ttf",
+    filename: "MADE_Evolve_Sans_Regular_EVO.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MessingLettern_ttf",
+    src: "MessingLettern.ttf",
+    filename: "MessingLettern.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MonbijouxClownpiece_ttf",
+    src: "MonbijouxClownpiece.ttf",
+    filename: "MonbijouxClownpiece.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_MotoMilkyStacked_Regular_ttf",
+    src: "MotoMilkyStacked-Regular.ttf",
+    filename: "MotoMilkyStacked-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_NDot55Caps_otf",
+    src: "NDot55Caps.otf",
+    filename: "NDot55Caps.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_NDot57Caps_otf",
+    src: "NDot57Caps.otf",
+    filename: "NDot57Caps.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_NINJAS_ttf",
+    src: "NINJAS.ttf",
+    filename: "NINJAS.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Ndot_57_Aligned_otf",
+    src: "Ndot-57-Aligned.otf",
+    filename: "Ndot-57-Aligned.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Ndot77JPExtended_ttf",
+    src: "Ndot77JPExtended.ttf",
+    filename: "Ndot77JPExtended.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_NeonDisco_ttf",
+    src: "NeonDisco.ttf",
+    filename: "NeonDisco.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Nokia_Pure_ttf",
+    src: "Nokia_Pure.ttf",
+    filename: "Nokia_Pure.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Nunito_Bold_ttf",
+    src: "Nunito-Bold.ttf",
+    filename: "Nunito-Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Nunito_Regular_ttf",
+    src: "Nunito-Regular.ttf",
+    filename: "Nunito-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_Black_ttf",
+    src: "OnePlusSans-Black.ttf",
+    filename: "OnePlusSans-Black.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_BlackItalic_ttf",
+    src: "OnePlusSans-BlackItalic.ttf",
+    filename: "OnePlusSans-BlackItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_Bold_ttf",
+    src: "OnePlusSans-Bold.ttf",
+    filename: "OnePlusSans-Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_BoldItalic_ttf",
+    src: "OnePlusSans-BoldItalic.ttf",
+    filename: "OnePlusSans-BoldItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_Italic_ttf",
+    src: "OnePlusSans-Italic.ttf",
+    filename: "OnePlusSans-Italic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_Light_ttf",
+    src: "OnePlusSans-Light.ttf",
+    filename: "OnePlusSans-Light.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_LightItalic_ttf",
+    src: "OnePlusSans-LightItalic.ttf",
+    filename: "OnePlusSans-LightItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_Medium_ttf",
+    src: "OnePlusSans-Medium.ttf",
+    filename: "OnePlusSans-Medium.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_MediumItalic_ttf",
+    src: "OnePlusSans-MediumItalic.ttf",
+    filename: "OnePlusSans-MediumItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_Regular_ttf",
+    src: "OnePlusSans-Regular.ttf",
+    filename: "OnePlusSans-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_Thin_ttf",
+    src: "OnePlusSans-Thin.ttf",
+    filename: "OnePlusSans-Thin.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_OnePlusSans_ThinItalic_ttf",
+    src: "OnePlusSans-ThinItalic.ttf",
+    filename: "OnePlusSans-ThinItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Oswald_Bold_ttf",
+    src: "Oswald-Bold.ttf",
+    filename: "Oswald-Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Oswald_BoldItalic_ttf",
+    src: "Oswald-BoldItalic.ttf",
+    filename: "Oswald-BoldItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Oswald_Light_ttf",
+    src: "Oswald-Light.ttf",
+    filename: "Oswald-Light.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Oswald_LightItalic_ttf",
+    src: "Oswald-LightItalic.ttf",
+    filename: "Oswald-LightItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Oswald_Medium_ttf",
+    src: "Oswald-Medium.ttf",
+    filename: "Oswald-Medium.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Oswald_MediumItalic_ttf",
+    src: "Oswald-MediumItalic.ttf",
+    filename: "Oswald-MediumItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Oswald_Regular_ttf",
+    src: "Oswald-Regular.ttf",
+    filename: "Oswald-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Oswald_RegularItalic_ttf",
+    src: "Oswald-RegularItalic.ttf",
+    filename: "Oswald-RegularItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Pinewood_ttf",
+    src: "Pinewood.ttf",
+    filename: "Pinewood.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_PlaidEvent_ttf",
+    src: "PlaidEvent.ttf",
+    filename: "PlaidEvent.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_PlantsLetters_ttf",
+    src: "PlantsLetters.ttf",
+    filename: "PlantsLetters.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Play_Bold_ttf",
+    src: "Play-Bold.ttf",
+    filename: "Play-Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Play_Regular_ttf",
+    src: "Play-Regular.ttf",
+    filename: "Play-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Quando_ttf",
+    src: "Quando.ttf",
+    filename: "Quando.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_QuickSouth_ttf",
+    src: "QuickSouth.ttf",
+    filename: "QuickSouth.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_REMPONK_ttf",
+    src: "REMPONK.ttf",
+    filename: "REMPONK.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Redressed_ttf",
+    src: "Redressed.ttf",
+    filename: "Redressed.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_ReemKufi_ttf",
+    src: "ReemKufi.ttf",
+    filename: "ReemKufi.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoCondensed_Bold_ttf",
+    src: "RobotoCondensed-Bold.ttf",
+    filename: "RobotoCondensed-Bold.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoCondensed_BoldItalic_ttf",
+    src: "RobotoCondensed-BoldItalic.ttf",
+    filename: "RobotoCondensed-BoldItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoCondensed_Italic_ttf",
+    src: "RobotoCondensed-Italic.ttf",
+    filename: "RobotoCondensed-Italic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoCondensed_Light_ttf",
+    src: "RobotoCondensed-Light.ttf",
+    filename: "RobotoCondensed-Light.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoCondensed_LightItalic_ttf",
+    src: "RobotoCondensed-LightItalic.ttf",
+    filename: "RobotoCondensed-LightItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoCondensed_Medium_ttf",
+    src: "RobotoCondensed-Medium.ttf",
+    filename: "RobotoCondensed-Medium.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoCondensed_MediumItalic_ttf",
+    src: "RobotoCondensed-MediumItalic.ttf",
+    filename: "RobotoCondensed-MediumItalic.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoCondensed_Regular_ttf",
+    src: "RobotoCondensed-Regular.ttf",
+    filename: "RobotoCondensed-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_RobotoFlex_Regular_ttf",
+    src: "RobotoFlex-Regular.ttf",
+    filename: "RobotoFlex-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Romantiques_ttf",
+    src: "Romantiques.ttf",
+    filename: "Romantiques.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Rookery_Bold_otf",
+    src: "Rookery-Bold.otf",
+    filename: "Rookery-Bold.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Rookery_Italic_otf",
+    src: "Rookery-Italic.otf",
+    filename: "Rookery-Italic.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Rookery_Medium_otf",
+    src: "Rookery-Medium.otf",
+    filename: "Rookery-Medium.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Rookery_Regular_otf",
+    src: "Rookery-Regular.otf",
+    filename: "Rookery-Regular.otf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Roundheads_ttf",
+    src: "Roundheads.ttf",
+    filename: "Roundheads.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_SamsungOne_400_ttf",
+    src: "SamsungOne-400.ttf",
+    filename: "SamsungOne-400.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_SamsungOne_700_ttf",
+    src: "SamsungOne-700.ttf",
+    filename: "SamsungOne-700.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_SanFranciscoDisplayPro_ttf",
+    src: "SanFranciscoDisplayPro.ttf",
+    filename: "SanFranciscoDisplayPro.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_ScrapItUp_ttf",
+    src: "ScrapItUp.ttf",
+    filename: "ScrapItUp.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_SlateFromOP_Light_ttf",
+    src: "SlateFromOP-Light.ttf",
+    filename: "SlateFromOP-Light.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_SlateFromOP_Regular_ttf",
+    src: "SlateFromOP-Regular.ttf",
+    filename: "SlateFromOP-Regular.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_SonySketch_ttf",
+    src: "SonySketch.ttf",
+    filename: "SonySketch.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_SpaceGame_ttf",
+    src: "SpaceGame.ttf",
+    filename: "SpaceGame.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_StandardHeader_ttf",
+    src: "StandardHeader.ttf",
+    filename: "StandardHeader.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Storopia_ttf",
+    src: "Storopia.ttf",
+    filename: "Storopia.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Surfer_ttf",
+    src: "Surfer.ttf",
+    filename: "Surfer.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_TH3MACHINE_ttf",
+    src: "TH3MACHINE.ttf",
+    filename: "TH3MACHINE.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_Ubuntu_ttf",
+    src: "Ubuntu.ttf",
+    filename: "Ubuntu.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_VTKSDURA3d_ttf",
+    src: "VTKSDURA3d.ttf",
+    filename: "VTKSDURA3d.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_ZnikomitNo24_ttf",
+    src: "ZnikomitNo24.ttf",
+    filename: "ZnikomitNo24.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_hercules_text_ttf",
+    src: "hercules-text.ttf",
+    filename: "hercules-text.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_ios_ttf",
+    src: "ios.ttf",
+    filename: "ios.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_ntype82_ttf",
+    src: "ntype82.ttf",
+    filename: "ntype82.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_pixelwars_ttf",
+    src: "pixelwars.ttf",
+    filename: "pixelwars.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_slim_ttf",
+    src: "slim.ttf",
+    filename: "slim.ttf",
+    product_specific: true,
+}
+
+prebuilt_font {
+    name: "ZeroOneFont_subway_ttf",
+    src: "subway.ttf",
+    filename: "subway.ttf",
+    product_specific: true,
+}

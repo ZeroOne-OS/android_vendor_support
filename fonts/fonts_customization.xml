@@ -1,0 +1,1192 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+     SPDX-FileCopyrightText: The LineageOS Project
+     SPDX-License-Identifier: Apache-2.0
+-->
+<fonts-modification version="1">
+    <family customizationType="new-named-family" name="google-sans">
+        <font weight="400" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="400" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+
+    <family customizationType="new-named-family" name="google-sans-flex">
+        <font style="normal" weight="100">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="100" tag="wght"/>
+        </font>
+        <font style="normal" weight="200">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="200" tag="wght"/>
+        </font>
+        <font style="normal" weight="300">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="300" tag="wght"/>
+        </font>
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="400" tag="wght"/>
+        </font>
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="500" tag="wght"/>
+        </font>
+        <font style="normal" weight="600">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="600" tag="wght"/>
+        </font>
+        <font style="normal" weight="700">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="700" tag="wght"/>
+        </font>
+        <font style="normal" weight="800">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="800" tag="wght"/>
+        </font>
+        <font style="normal" weight="900">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="900" tag="wght"/>
+        </font>
+        <font style="italic" weight="100">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="100" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+        <font style="italic" weight="200">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="200" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+        <font style="italic" weight="300">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="300" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+        <font style="italic" weight="400">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="400" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+        <font style="italic" weight="500">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="500" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+        <font style="italic" weight="600">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="600" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+        <font style="italic" weight="700">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="700" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+        <font style="italic" weight="800">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="800" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+        <font style="italic" weight="900">GoogleSansFlex-Regular.ttf
+            <axis stylevalue="900" tag="wght"/>
+            <axis tag="slnt" stylevalue="-10"/>
+        </font>
+    </family>
+    <alias name="google-sans-flex-medium" to="google-sans-flex" weight="500"/>
+    <alias name="google-sans-flex-bold" to="google-sans-flex" weight="700"/>
+
+    <!-- baseline -->
+    <!-- display -->
+    <family customizationType="new-named-family" name="variable-display-large" fallback="google-sans">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="57.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-display-medium" fallback="google-sans">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="45.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-display-small" fallback="google-sans">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="36.0"/>
+        </font>
+    </family>
+    <!-- headline -->
+    <family customizationType="new-named-family" name="variable-headline-large" fallback="google-sans">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="32.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-headline-medium" fallback="google-sans">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="28.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-headline-small" fallback="google-sans">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="24.0"/>
+        </font>
+    </family>
+    <!-- title -->
+    <family customizationType="new-named-family" name="variable-title-large" fallback="google-sans">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="22.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-title-medium" fallback="google-sans-text">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="16.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-title-small" fallback="google-sans-text">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="14.0"/>
+        </font>
+    </family>
+    <!-- label -->
+    <family customizationType="new-named-family" name="variable-label-large" fallback="google-sans-text">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="14.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-label-medium" fallback="google-sans-text">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="12.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-label-small" fallback="google-sans-text">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="11.0"/>
+        </font>
+    </family>
+    <!-- body -->
+    <family customizationType="new-named-family" name="variable-body-large" fallback="google-sans-text">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="16.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-body-medium" fallback="google-sans-text">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="14.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-body-small" fallback="google-sans-text">
+        <font style="normal" weight="400">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="12.0"/>
+        </font>
+    </family>
+
+    <!-- emphasized -->
+    <!-- display -->
+    <family customizationType="new-named-family" name="variable-display-large-emphasized" fallback="google-sans">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="57.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-display-medium-emphasized" fallback="google-sans">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="45.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-display-small-emphasized" fallback="google-sans">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="36.0"/>
+        </font>
+    </family>
+    <!-- headline -->
+    <family customizationType="new-named-family" name="variable-headline-large-emphasized" fallback="google-sans">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="32.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-headline-medium-emphasized" fallback="google-sans">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="28.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-headline-small-emphasized" fallback="google-sans">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="24.0"/>
+        </font>
+    </family>
+    <!-- title -->
+    <family customizationType="new-named-family" name="variable-title-large-emphasized" fallback="google-sans">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="22.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-title-medium-emphasized" fallback="google-sans-text">
+        <font style="normal" weight="600">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="16.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-title-small-emphasized" fallback="google-sans-text">
+        <font style="normal" weight="600">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="14.0"/>
+        </font>
+    </family>
+    <!-- label -->
+    <family customizationType="new-named-family" name="variable-label-large-emphasized" fallback="google-sans-text">
+        <font style="normal" weight="600">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="14.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-label-medium-emphasized" fallback="google-sans-text">
+        <font style="normal" weight="600">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="12.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-label-small-emphasized" fallback="google-sans-text">
+        <font style="normal" weight="600">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="11.0"/>
+        </font>
+    </family>
+    <!-- body -->
+    <family customizationType="new-named-family" name="variable-body-large-emphasized" fallback="google-sans-text">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="16.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-body-medium-emphasized" fallback="google-sans-text">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="14.0"/>
+        </font>
+    </family>
+    <family customizationType="new-named-family" name="variable-body-small-emphasized" fallback="google-sans-text">
+        <font style="normal" weight="500">GoogleSansFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+            <axis tag="wdth" stylevalue="100"/>
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="ROND" stylevalue="100"/>
+            <axis tag="opsz" stylevalue="12.0"/>
+        </font>
+    </family>
+
+    <family customizationType="new-named-family" name="google-sans-medium">
+        <font weight="500" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="700" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+
+    <family customizationType="new-named-family" name="google-sans-clock">
+        <font>GoogleSansFlex-Regular.ttf
+            <axis tag="ROND" stylevalue="100"/>
+        </font>
+    </family>
+
+    <family customizationType="new-named-family" name="google-sans-flex-clock">
+        <font>GoogleSansFlex-Regular.ttf
+            <axis tag="ROND" stylevalue="100"/>
+        </font>
+    </family>
+
+    <family customizationType="new-named-family" name="google-sans-bold">
+        <font weight="700" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="18.0"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+
+    <family customizationType="new-named-family" name="google-sans-text">
+        <font weight="400" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="400" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+
+    <alias name="google-sans-text-medium" to="google-sans-text" weight="500"/>
+    <alias name="google-sans-text-bold" to="google-sans-text" weight="700"/>
+
+    <family customizationType="new-named-family" name="google-sans-text-italic">
+        <font weight="400" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+    </family>
+
+    <family customizationType="new-named-family" name="google-sans-text-medium-italic">
+        <font weight="500" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+    </family>
+
+    <family customizationType="new-named-family" name="google-sans-text-bold-italic">
+        <font weight="700" style="italic">GoogleSansFlex-Regular.ttf
+            <axis tag="GRAD" stylevalue="0"/>
+            <axis tag="opsz" stylevalue="17.0"/>
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+
+    <!-- ZeroOne font styles -->
+    <!-- Accuratist -->
+    <family customizationType="new-named-family" name="zo-accuratist">
+        <font weight="400" style="normal">Accuratist.ttf</font>
+    </family>
+
+    <!-- AC Filmstrip -->
+    <family customizationType="new-named-family" name="zo-acfilmstrip">
+        <font weight="400" style="normal">ACFilmstrip.ttf</font>
+    </family>
+
+    <!-- Aclonica -->
+    <family customizationType="new-named-family" name="zo-aclonica">
+        <font weight="400" style="normal">Aclonica.ttf</font>
+    </family>
+
+    <!-- Almonte Snow -->
+    <family customizationType="new-named-family" name="zo-almontesnow">
+        <font weight="400" style="normal">AlmonteSnow.ttf</font>
+    </family>
+
+    <!-- Alpha Clouds -->
+    <family customizationType="new-named-family" name="zo-alphaclouds">
+        <font weight="400" style="normal">AlphaClouds.ttf</font>
+    </family>
+
+    <!-- Alpha Flowers -->
+    <family customizationType="new-named-family" name="zo-alphaflowers">
+        <font weight="400" style="normal">AlphaFlowers.ttf</font>
+    </family>
+
+    <!-- Alpha Wood -->
+    <family customizationType="new-named-family" name="zo-alphawood">
+        <font weight="400" style="normal">AlphaWood.ttf</font>
+    </family>
+
+    <!-- Amarante -->
+    <family customizationType="new-named-family" name="zo-amarante">
+        <font weight="400" style="normal">Amarante.ttf</font>
+    </family>
+
+    <!-- Ampad 3D -->
+    <family customizationType="new-named-family" name="zo-ampad3d">
+        <font weight="400" style="normal">Ampad3D2.ttf</font>
+    </family>
+
+    <!-- Atkinson Hyperlegible -->
+    <family customizationType="new-named-family" name="zo-atkinsonhyperlegible">
+        <font weight="400" style="normal">AtkinsonHyperlegible-Regular.ttf</font>
+        <font weight="700" style="normal">AtkinsonHyperlegible-Bold.ttf</font>
+        <font weight="400" style="italic">AtkinsonHyperlegible-Italic.ttf</font>
+        <font weight="700" style="italic">AtkinsonHyperlegible-BoldItalic.ttf</font>
+    </family>
+
+    <!-- Bariol -->
+    <family customizationType="new-named-family" name="zo-bariol">
+        <font weight="400" style="normal">Bariol-Regular.ttf</font>
+    </family>
+
+    <!-- Betsy Flanagan -->
+    <family customizationType="new-named-family" name="zo-betsyflanagan">
+        <font weight="400" style="normal">BetsyFlanagan.ttf</font>
+    </family>
+
+    <!-- Big Cheese -->
+    <family customizationType="new-named-family" name="zo-bigcheese">
+        <font weight="500" style="normal">BigCheese.ttf</font>
+    </family>
+
+    <!-- Branda -->
+    <family customizationType="new-named-family" name="zo-branda">
+        <font weight="400" style="normal">Brandayolq.ttf</font>
+    </family>
+
+    <!-- Budmo Jiggler -->
+    <family customizationType="new-named-family" name="zo-budmojiggler">
+        <font weight="400" style="normal">BudmoJiggler.ttf</font>
+    </family>
+
+    <!-- Bunny Rabbits -->
+    <family customizationType="new-named-family" name="zo-bunnyrabbits">
+        <font weight="400" style="normal">BunnyRabbits.ttf</font>
+    </family>
+
+    <!-- Cagliostro -->
+    <family customizationType="new-named-family" name="zo-cagliostro">
+        <font weight="400" style="normal">Cagliostro-Regular.ttf</font>
+    </family>
+
+    <!-- Castorgate -->
+    <family customizationType="new-named-family" name="zo-castorgate">
+        <font weight="400" style="normal">slim.ttf</font>
+    </family>
+
+    <!-- Cat -->
+    <family customizationType="new-named-family" name="zo-cat">
+        <font weight="400" style="normal">Cat.ttf</font>
+    </family>
+
+    <!-- CF Bad News -->
+    <family customizationType="new-named-family" name="zo-cfbadnews">
+        <font weight="400" style="normal">CFBadNews.ttf</font>
+    </family>
+
+    <!-- CF One Two Trees -->
+    <family customizationType="new-named-family" name="zo-cfonetwotrees">
+        <font weight="400" style="normal">CFOneTwoTrees.ttf</font>
+    </family>
+
+    <!-- Cocon -->
+    <family customizationType="new-named-family" name="zo-cocon">
+        <font weight="400" style="normal">Cocon.ttf</font>
+    </family>
+
+    <!-- Comfortaa -->
+    <family customizationType="new-named-family" name="zo-comfortaa">
+        <font weight="300" style="normal">Comfortaa.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">Comfortaa.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">Comfortaa.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">Comfortaa.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">Comfortaa.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+
+    <!-- Comic Sans -->
+    <family customizationType="new-named-family" name="zo-comicsans">
+        <font weight="400" style="normal">Comic_Sans.ttf</font>
+    </family>
+
+    <!-- Concentrate -->
+    <family customizationType="new-named-family" name="zo-concentrate">
+        <font weight="400" style="italic">Concentrate.ttf</font>
+    </family>
+
+    <!-- CookieRun -->
+    <family customizationType="new-named-family" name="zo-cookierun">
+        <font weight="400" style="normal">CookieRun-Regular.otf</font>
+        <font weight="700" style="normal">CookieRun-Bold.otf</font>
+    </family>
+
+    <!-- CoolStory -->
+    <family customizationType="new-named-family" name="zo-coolstory">
+        <font weight="400" style="normal">Coolstory-Regular.ttf</font>
+    </family>
+
+    <!-- CrackMan -->
+    <family customizationType="new-named-family" name="zo-crackman">
+        <font weight="400" style="normal">CRACKMAN.ttf</font>
+    </family>
+
+    <!-- Disco Midnight -->
+    <family customizationType="new-named-family" name="zo-discomidnight">
+        <font weight="400" style="normal">DiscoMidnight.ttf</font>
+    </family>
+
+    <!-- Easter Bunny -->
+    <family customizationType="new-named-family" name="zo-easterbunny">
+        <font weight="400" style="normal">EasterBunny.ttf</font>
+    </family>
+
+    <!-- Edit Points -->
+    <family customizationType="new-named-family" name="zo-editpoints">
+        <font weight="400" style="normal">EditPoints.ttf</font>
+    </family>
+
+    <!-- Edit Points Filled -->
+    <family customizationType="new-named-family" name="zo-editpointsfilled">
+        <font weight="400" style="normal">EditPointsFilled.ttf</font>
+    </family>
+
+    <!-- El Rio Lobo -->
+    <family customizationType="new-named-family" name="zo-elriolobo">
+        <font weight="400" style="normal">ELRIOTT2.ttf</font>
+    </family>
+
+    <!-- Exo 2 -->
+    <family customizationType="new-named-family" name="zo-exo2">
+        <font weight="400" style="normal">Exotwo.ttf</font>
+    </family>
+
+    <!-- Fibography -->
+    <family customizationType="new-named-family" name="zo-fibography">
+        <font weight="400" style="normal">Fibography.ttf</font>
+    </family>
+
+    <!-- FIFA 2018 -->
+    <family customizationType="new-named-family" name="zo-fifa2018">
+        <font weight="400" style="normal">Fifa_2018.ttf</font>
+    </family>
+
+    <!-- Floorlight -->
+    <family customizationType="new-named-family" name="zo-floorlight">
+        <font weight="400" style="normal">Floorlight.ttf</font>
+    </family>
+
+    <!-- Fucek -->
+    <family customizationType="new-named-family" name="zo-fucek">
+        <font weight="400" style="normal">Fucek.ttf</font>
+    </family>
+
+    <!-- Gauts Motel -->
+    <family customizationType="new-named-family" name="zo-gautsmotel">
+        <font weight="400" style="normal">GautsMotelUpperRight.ttf</font>
+    </family>
+
+    <!-- Google Sans -->
+    <family customizationType="new-named-family" name="zo-googlesans">
+        <font weight="400" style="normal">GoogleSans-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">GoogleSans-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">GoogleSans-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">GoogleSans-Regular.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="400" style="italic">GoogleSans-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">GoogleSans-Italic.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">GoogleSans-Italic.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">GoogleSans-Italic.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+    </family>
+
+    <!-- Grand Hotel -->
+    <family customizationType="new-named-family" name="zo-grandhotel">
+        <font weight="400" style="normal">GrandHotel.ttf</font>
+    </family>
+
+    <!-- Hanging Letters -->
+    <family customizationType="new-named-family" name="zo-hangingletters">
+        <font weight="400" style="normal">Hanged.ttf</font>
+    </family>
+
+    <!-- HarmonyOS Sans -->
+    <family customizationType="new-named-family" name="zo-harmonyossans">
+        <font weight="100" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">HarmonyOS-Sans.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+        <font weight="100" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="italic">HarmonyOS-Sans-Italic.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
+
+    <!-- Hercules -->
+    <family customizationType="new-named-family" name="zo-hercules">
+        <font weight="400" style="normal">hercules-text.ttf</font>
+    </family>
+
+    <!-- Hot Sweat -->
+    <family customizationType="new-named-family" name="zo-hotsweat">
+        <font weight="400" style="normal">HotSweat.ttf</font>
+    </family>
+
+    <!-- Inter -->
+    <family customizationType="new-named-family" name="zo-inter">
+        <font weight="100" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">Inter-Regular.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
+
+    <!-- JetBrains Mono -->
+    <family customizationType="new-named-family" name="zo-jetbrainsmono">
+        <font weight="100" style="normal">JetBrainsMono-Thin.ttf</font>
+        <font weight="200" style="normal">JetBrainsMono-ExtraLight.ttf</font>
+        <font weight="300" style="normal">JetBrainsMono-Light.ttf</font>
+        <font weight="400" style="normal">JetBrainsMono-Regular.ttf</font>
+        <font weight="500" style="normal">JetBrainsMono-Medium.ttf</font>
+        <font weight="600" style="normal">JetBrainsMono-SemiBold.ttf</font>
+        <font weight="700" style="normal">JetBrainsMono-Bold.ttf</font>
+        <font weight="800" style="normal">JetBrainsMono-ExtraBold.ttf</font>
+        <font weight="100" style="italic">JetBrainsMono-ThinItalic.ttf</font>
+        <font weight="200" style="italic">JetBrainsMono-ExtraLightItalic.ttf</font>
+        <font weight="300" style="italic">JetBrainsMono-LightItalic.ttf</font>
+        <font weight="400" style="italic">JetBrainsMono-Italic.ttf</font>
+        <font weight="500" style="italic">JetBrainsMono-MediumItalic.ttf</font>
+        <font weight="600" style="italic">JetBrainsMono-SemiBoldItalic.ttf</font>
+        <font weight="700" style="italic">JetBrainsMono-BoldItalic.ttf</font>
+        <font weight="800" style="italic">JetBrainsMono-ExtraBoldItalic.ttf</font>
+    </family>
+
+    <!-- Karamuruh -->
+    <family customizationType="new-named-family" name="zo-karamuruh">
+        <font weight="400" style="normal">Karamuruh.ttf</font>
+    </family>
+
+    <!-- KG Only Hope -->
+    <family customizationType="new-named-family" name="zo-kgonlyhope">
+        <font weight="400" style="normal">KGOnlyHope.ttf</font>
+    </family>
+
+    <!-- Kingthings -->
+    <family customizationType="new-named-family" name="zo-kingthings">
+        <font weight="400" style="normal">Kingthings.ttf</font>
+    </family>
+
+    <!-- Linotte -->
+    <family customizationType="new-named-family" name="zo-linotte">
+        <font weight="300" style="normal">Linotte-Light.ttf</font>
+        <font weight="400" style="normal">Linotte-Regular.ttf</font>
+        <font weight="600" style="normal">Linotte-SemiBold.ttf</font>
+        <font weight="700" style="normal">Linotte-Bold.ttf</font>
+    </family>
+
+    <!-- Little Bunny -->
+    <family customizationType="new-named-family" name="zo-littlebunny">
+        <font weight="400" style="normal">LittleBunny.ttf</font>
+    </family>
+
+    <!-- LMS Clifford -->
+    <family customizationType="new-named-family" name="zo-lmsclifford">
+        <font weight="400" style="normal">LMSClifford.ttf</font>
+    </family>
+
+    <!-- Lower Atmosphere -->
+    <family customizationType="new-named-family" name="zo-loweratmosphere">
+        <font weight="400" style="normal">LowerAtmosphere.ttf</font>
+    </family>
+
+    <!-- MADE Evolve Sans -->
+    <family customizationType="new-named-family" name="zo-madeevolvesans">
+        <font weight="300" style="normal">MADE_Evolve_Sans_Light.ttf</font>
+        <font weight="400" style="normal">MADE_Evolve_Sans_Regular.ttf</font>
+        <font weight="500" style="normal">MADE_Evolve_Sans_Medium.ttf</font>
+        <font weight="700" style="normal">MADE_Evolve_Sans_Bold.ttf</font>
+    </family>
+
+    <!-- MADE Evolve Sans EVO -->
+    <family customizationType="new-named-family" name="zo-madeevolvesansevo">
+        <font weight="300" style="normal">MADE_Evolve_Sans_Light_EVO.ttf</font>
+        <font weight="400" style="normal">MADE_Evolve_Sans_Regular_EVO.ttf</font>
+        <font weight="500" style="normal">MADE_Evolve_Sans_Medium_EVO.ttf</font>
+        <font weight="700" style="normal">MADE_Evolve_Sans_Bold_EVO.ttf</font>
+    </family>
+
+    <!-- Messing Lettern -->
+    <family customizationType="new-named-family" name="zo-messinglettern">
+        <font weight="400" style="normal">MessingLettern.ttf</font>
+    </family>
+
+    <!-- Monbijoux Clownpiece -->
+    <family customizationType="new-named-family" name="zo-monbijouxclownpiece">
+        <font weight="400" style="normal">MonbijouxClownpiece.ttf</font>
+    </family>
+
+    <!-- Moto Milky -->
+    <family customizationType="new-named-family" name="zo-motomilky">
+        <font weight="400" style="normal">MotoMilkyStacked-Regular.ttf</font>
+    </family>
+
+    <!-- Ndot 55 -->
+    <family customizationType="new-named-family" name="zo-ndot55">
+        <font weight="400" style="normal">NDot55Caps.otf</font>
+    </family>
+
+    <!-- Ndot 57 -->
+    <family customizationType="new-named-family" name="zo-ndot57">
+        <font weight="400" style="normal">NDot57Caps.otf</font>
+    </family>
+
+    <!-- Ndot 57 Aligned -->
+    <family customizationType="new-named-family" name="zo-ndot57aligned">
+        <font weight="400" style="normal">Ndot-57-Aligned.otf</font>
+    </family>
+
+    <!-- Ndot 77 JP Extended -->
+    <family customizationType="new-named-family" name="zo-ndot77jpextended">
+        <font weight="400" style="normal">Ndot77JPExtended.ttf</font>
+    </family>
+
+    <!-- Neon Disco -->
+    <family customizationType="new-named-family" name="zo-neondisco">
+        <font weight="400" style="normal">NeonDisco.ttf</font>
+    </family>
+
+    <!-- Ninjas -->
+    <family customizationType="new-named-family" name="zo-ninjas">
+        <font weight="400" style="normal">NINJAS.ttf</font>
+    </family>
+
+    <!-- Nokia Pure -->
+    <family customizationType="new-named-family" name="zo-nokiapure">
+        <font weight="400" style="normal">Nokia_Pure.ttf</font>
+    </family>
+
+    <!-- NType 82 -->
+    <family customizationType="new-named-family" name="zo-ntype82">
+        <font weight="400" style="normal">ntype82.ttf</font>
+    </family>
+
+    <!-- Nunito -->
+    <family customizationType="new-named-family" name="zo-nunito">
+        <font weight="400" style="normal">Nunito-Regular.ttf</font>
+        <font weight="700" style="normal">Nunito-Bold.ttf</font>
+    </family>
+
+    <!-- OnePlus Sans -->
+    <family customizationType="new-named-family" name="zo-oneplussans">
+        <font weight="200" style="normal">OnePlusSans-Thin.ttf</font>
+        <font weight="300" style="normal">OnePlusSans-Light.ttf</font>
+        <font weight="400" style="normal">OnePlusSans-Regular.ttf</font>
+        <font weight="500" style="normal">OnePlusSans-Medium.ttf</font>
+        <font weight="700" style="normal">OnePlusSans-Bold.ttf</font>
+        <font weight="900" style="normal">OnePlusSans-Black.ttf</font>
+        <font weight="200" style="italic">OnePlusSans-ThinItalic.ttf</font>
+        <font weight="300" style="italic">OnePlusSans-LightItalic.ttf</font>
+        <font weight="400" style="italic">OnePlusSans-Italic.ttf</font>
+        <font weight="500" style="italic">OnePlusSans-MediumItalic.ttf</font>
+        <font weight="700" style="italic">OnePlusSans-BoldItalic.ttf</font>
+        <font weight="900" style="italic">OnePlusSans-BlackItalic.ttf</font>
+    </family>
+
+    <!-- Original Surfer -->
+    <family customizationType="new-named-family" name="zo-originalsurfer">
+        <font weight="400" style="normal">Surfer.ttf</font>
+    </family>
+
+    <!-- Oswald -->
+    <family customizationType="new-named-family" name="zo-oswald">
+        <font weight="300" style="normal">Oswald-Light.ttf</font>
+        <font weight="400" style="normal">Oswald-Regular.ttf</font>
+        <font weight="500" style="normal">Oswald-Medium.ttf</font>
+        <font weight="700" style="normal">Oswald-Bold.ttf</font>
+        <font weight="300" style="italic">Oswald-LightItalic.ttf</font>
+        <font weight="400" style="italic">Oswald-RegularItalic.ttf</font>
+        <font weight="500" style="italic">Oswald-MediumItalic.ttf</font>
+        <font weight="700" style="italic">Oswald-BoldItalic.ttf</font>
+    </family>
+
+    <!-- Pinewood -->
+    <family customizationType="new-named-family" name="zo-pinewood">
+        <font weight="400" style="normal">Pinewood.ttf</font>
+    </family>
+
+    <!-- Pixel Wars -->
+    <family customizationType="new-named-family" name="zo-pixelwars">
+        <font weight="400" style="normal">pixelwars.ttf</font>
+    </family>
+
+    <!-- Plaid Event -->
+    <family customizationType="new-named-family" name="zo-plaidevent">
+        <font weight="400" style="normal">PlaidEvent.ttf</font>
+    </family>
+
+    <!-- Plants Letters -->
+    <family customizationType="new-named-family" name="zo-plantsletters">
+        <font weight="500" style="normal">PlantsLetters.ttf</font>
+    </family>
+
+    <!-- Play -->
+    <family customizationType="new-named-family" name="zo-play">
+        <font weight="400" style="normal">Play-Regular.ttf</font>
+        <font weight="700" style="normal">Play-Bold.ttf</font>
+    </family>
+
+    <!-- Quando -->
+    <family customizationType="new-named-family" name="zo-quando">
+        <font weight="400" style="normal">Quando.ttf</font>
+    </family>
+
+    <!-- Quick South -->
+    <family customizationType="new-named-family" name="zo-quicksouth">
+        <font weight="400" style="normal">QuickSouth.ttf</font>
+    </family>
+
+    <!-- Redressed -->
+    <family customizationType="new-named-family" name="zo-redressed">
+        <font weight="400" style="normal">Redressed.ttf</font>
+    </family>
+
+    <!-- Reem Kufi -->
+    <family customizationType="new-named-family" name="zo-reemkufi">
+        <font weight="400" style="normal">ReemKufi.ttf</font>
+    </family>
+
+    <!-- Remponk -->
+    <family customizationType="new-named-family" name="zo-remponk">
+        <font weight="400" style="normal">REMPONK.ttf</font>
+    </family>
+
+    <!-- Roboto Condensed -->
+    <family customizationType="new-named-family" name="zo-robotocondensed">
+        <font weight="300" style="normal">RobotoCondensed-Light.ttf</font>
+        <font weight="400" style="normal">RobotoCondensed-Regular.ttf</font>
+        <font weight="500" style="normal">RobotoCondensed-Medium.ttf</font>
+        <font weight="700" style="normal">RobotoCondensed-Bold.ttf</font>
+        <font weight="300" style="italic">RobotoCondensed-LightItalic.ttf</font>
+        <font weight="400" style="italic">RobotoCondensed-Italic.ttf</font>
+        <font weight="500" style="italic">RobotoCondensed-MediumItalic.ttf</font>
+        <font weight="700" style="italic">RobotoCondensed-BoldItalic.ttf</font>
+    </family>
+
+    <!-- Roboto Flex -->
+    <family customizationType="new-named-family" name="zo-robotoflex">
+        <font weight="100" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="100"/>
+        </font>
+        <font weight="200" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="200"/>
+        </font>
+        <font weight="300" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="300"/>
+        </font>
+        <font weight="400" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="400"/>
+        </font>
+        <font weight="500" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="500"/>
+        </font>
+        <font weight="600" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="600"/>
+        </font>
+        <font weight="700" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="700"/>
+        </font>
+        <font weight="800" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="800"/>
+        </font>
+        <font weight="900" style="normal">RobotoFlex-Regular.ttf
+            <axis tag="wght" stylevalue="900"/>
+        </font>
+    </family>
+
+    <!-- Romantiques -->
+    <family customizationType="new-named-family" name="zo-romantiques">
+        <font weight="400" style="normal">Romantiques.ttf</font>
+    </family>
+
+    <!-- Rookery -->
+    <family customizationType="new-named-family" name="zo-rookery">
+        <font weight="400" style="normal">Rookery-Regular.otf</font>
+        <font weight="500" style="normal">Rookery-Medium.otf</font>
+        <font weight="700" style="normal">Rookery-Bold.otf</font>
+        <font weight="400" style="italic">Rookery-Italic.otf</font>
+    </family>
+
+    <!-- Roundheads -->
+    <family customizationType="new-named-family" name="zo-roundheads">
+        <font weight="400" style="normal">Roundheads.ttf</font>
+    </family>
+
+    <!-- SamsungOne -->
+    <family customizationType="new-named-family" name="zo-samsungone">
+        <font weight="400" style="normal">SamsungOne-400.ttf</font>
+        <font weight="700" style="normal">SamsungOne-700.ttf</font>
+    </family>
+
+    <!-- San Francisco -->
+    <family customizationType="new-named-family" name="zo-sanfrancisco">
+        <font weight="400" style="normal">SanFranciscoDisplayPro.ttf</font>
+    </family>
+
+    <!-- Scrap It Up -->
+    <family customizationType="new-named-family" name="zo-scrapitup">
+        <font weight="500" style="normal">ScrapItUp.ttf</font>
+    </family>
+
+    <!-- SF Pro Stencil -->
+    <family customizationType="new-named-family" name="zo-sfprostencil">
+        <font weight="400" style="normal">ios.ttf</font>
+    </family>
+
+    <!-- SF Subway -->
+    <family customizationType="new-named-family" name="zo-sfsubway">
+        <font weight="400" style="normal">subway.ttf</font>
+    </family>
+
+    <!-- Slate -->
+    <family customizationType="new-named-family" name="zo-slate">
+        <font weight="300" style="normal">SlateFromOP-Light.ttf</font>
+        <font weight="400" style="normal">SlateFromOP-Regular.ttf</font>
+    </family>
+
+    <!-- Sony Sketch -->
+    <family customizationType="new-named-family" name="zo-sonysketch">
+        <font weight="400" style="normal">SonySketch.ttf</font>
+    </family>
+
+    <!-- Space Game -->
+    <family customizationType="new-named-family" name="zo-spacegame">
+        <font weight="400" style="normal">SpaceGame.ttf</font>
+    </family>
+
+    <!-- Standard Header -->
+    <family customizationType="new-named-family" name="zo-standardheader">
+        <font weight="400" style="normal">StandardHeader.ttf</font>
+    </family>
+
+    <!-- Storopia -->
+    <family customizationType="new-named-family" name="zo-storopia">
+        <font weight="400" style="normal">Storopia.ttf</font>
+    </family>
+
+    <!-- TH3 Machine -->
+    <family customizationType="new-named-family" name="zo-th3machine">
+        <font weight="400" style="normal">TH3MACHINE.ttf</font>
+    </family>
+
+    <!-- Ubuntu -->
+    <family customizationType="new-named-family" name="zo-ubuntu">
+        <font weight="400" style="normal">Ubuntu.ttf</font>
+    </family>
+
+    <!-- VTKS Dura 3D -->
+    <family customizationType="new-named-family" name="zo-vtksdura3d">
+        <font weight="400" style="normal">VTKSDURA3d.ttf</font>
+    </family>
+
+    <!-- ZnikomitNo24 -->
+    <family customizationType="new-named-family" name="zo-znikomitno24">
+        <font weight="500" style="normal">ZnikomitNo24.ttf</font>
+    </family>
+</fonts-modification>
