@@ -237,6 +237,28 @@ private fun PageField(
 }
 
 /**
+ * A field without a page of its own, as wide as its place: for lists that are not made of
+ * composables, such as the pages of Settings.
+ */
+@Composable
+fun ZeroOneField(
+    modifier: Modifier = Modifier,
+    tone: FieldTone = LocalFieldTone.current,
+    content: @Composable ColumnScope.() -> Unit,
+) {
+    val field = rememberFieldColors(tone)
+    CompositionLocalProvider(
+        LocalFieldTone provides tone,
+        LocalField provides field,
+        LocalContentColor provides field.content,
+    ) {
+        Box(modifier.fillMaxWidth().padding(horizontal = SIDE)) {
+            PageField(field, SIDE, SIDE, flush = false, content = content)
+        }
+    }
+}
+
+/**
  * A page: the bar, the field with what matters most, then groups of rows. The field is always the
  * first item of the list, also when it is empty, so the items of [content] start at 1.
  *
