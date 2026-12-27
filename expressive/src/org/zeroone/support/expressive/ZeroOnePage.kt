@@ -402,6 +402,8 @@ val NAV_BAR_ROOM = 116.dp
 /**
  * The bar that floats above the bottom edge, where a thumb reaches it. Every place shows its icon
  * and its name all the time: a name that only appears once chosen cannot help to choose.
+ *
+ * @param fade whether rows fade out behind the bar; not over a picture, which stays visible
  */
 @Composable
 fun ZeroOneNavBar(
@@ -409,6 +411,7 @@ fun ZeroOneNavBar(
     selected: String?,
     onSelect: (String) -> Unit,
     modifier: Modifier = Modifier,
+    fade: Boolean = true,
 ) {
     val grounds = rememberGrounds()
     val dark = isSystemInDarkTheme()
@@ -416,12 +419,18 @@ fun ZeroOneNavBar(
     Box(
         modifier = modifier
             .fillMaxWidth()
-            .background(
-                Brush.verticalGradient(
-                    0f to grounds.page.copy(alpha = 0f),
-                    0.6f to grounds.page.copy(alpha = 0.94f),
-                    1f to grounds.page,
-                ),
+            .then(
+                if (fade) {
+                    Modifier.background(
+                        Brush.verticalGradient(
+                            0f to grounds.page.copy(alpha = 0f),
+                            0.6f to grounds.page.copy(alpha = 0.94f),
+                            1f to grounds.page,
+                        ),
+                    )
+                } else {
+                    Modifier
+                },
             )
             .navigationBarsPadding()
             .padding(start = 12.dp, end = 12.dp, top = 22.dp, bottom = 12.dp),
