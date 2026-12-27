@@ -59,6 +59,7 @@ android_library {
         "androidx.core_core",
         "androidx.lifecycle_lifecycle-runtime-compose",
         "kotlin-stdlib",
+        "kotlinx-coroutines-android",
     ],
     kotlincflags: [
         "-Xjvm-default=all",

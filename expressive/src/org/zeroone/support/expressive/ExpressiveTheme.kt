@@ -254,6 +254,7 @@ fun ZeroOneExpressiveTheme(
     val context = LocalContext.current
     val animationsEnabled = rememberAnimationsEnabled()
     val iconBadgeShape = rememberIconBadgeStyle()
+    val style = rememberZeroOneStyle()
     val configuration = LocalConfiguration.current
     val colorScheme = remember(context, configuration, darkTheme) {
         runCatching {
@@ -266,6 +267,7 @@ fun ZeroOneExpressiveTheme(
     CompositionLocalProvider(
         LocalAnimationsEnabled provides animationsEnabled,
         LocalIconBadgeShape provides iconBadgeShape,
+        LocalZeroOneStyle provides style,
     ) {
         MaterialExpressiveTheme(
             colorScheme = colorScheme,

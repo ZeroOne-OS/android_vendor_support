@@ -9,7 +9,6 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
-import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
@@ -45,7 +44,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -60,15 +58,15 @@ import androidx.compose.ui.unit.dp
 /**
  * Connected group corner geometry:
  * - Single item: 28 dp all corners
- * - First item: 28 dp top, 8 dp bottom
- * - Middle item: 8 dp all corners
- * - Last item: 8 dp top, 28 dp bottom
+ * - First item: 28 dp top, 7 dp bottom
+ * - Middle item: 7 dp all corners
+ * - Last item: 7 dp top, 28 dp bottom
  */
 fun connectedItemShape(
     index: Int,
     count: Int,
     outer: Dp = 28.dp,
-    inner: Dp = 8.dp,
+    inner: Dp = 7.dp,
 ): RoundedCornerShape = when {
     count <= 1 -> RoundedCornerShape(outer)
     index == 0 -> RoundedCornerShape(topStart = outer, topEnd = outer, bottomStart = inner, bottomEnd = inner)
@@ -77,29 +75,19 @@ fun connectedItemShape(
 }
 
 @Composable
-private fun connectedSurfaceColor(): Color {
-    val colors = MaterialTheme.colorScheme
-    return if (isSystemInDarkTheme()) colors.surfaceContainerHigh else colors.surfaceContainerLowest
-}
+private fun connectedSurfaceColor(): Color = rememberGrounds().row
 
 @Composable
 fun ExpressiveSectionLabel(
     text: String,
     modifier: Modifier = Modifier,
-    color: Color = MaterialTheme.colorScheme.primary,
+    @Suppress("UNUSED_PARAMETER") color: Color = MaterialTheme.colorScheme.primary,
 ) {
-    Text(
-        text = text.uppercase(),
-        style = MaterialTheme.typography.labelSmall,
-        color = color,
-        maxLines = 1,
-        overflow = TextOverflow.Ellipsis,
-        modifier = modifier.padding(start = 12.dp, top = 10.dp, bottom = 8.dp),
-    )
+    SectionTitle(text = text, modifier = modifier)
 }
 
 /**
- * Vertical connected group with an optional small uppercase label and 2 dp gaps between items.
+ * Vertical connected group with an optional name and 3 dp gaps between items.
  */
 @Composable
 fun ConnectedGroup(
@@ -114,7 +102,7 @@ fun ConnectedGroup(
         }
         Column(
             modifier = Modifier.fillMaxWidth(),
-            verticalArrangement = Arrangement.spacedBy(2.dp),
+            verticalArrangement = Arrangement.spacedBy(3.dp),
             content = content,
         )
     }
@@ -210,14 +198,7 @@ fun ConnectedNavRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) {
-                CookieIconBadge(
-                    icon = icon,
-                    containerColor = badgeBg,
-                    iconTint = badgeFg,
-                    lobes = tone.cookieLobes,
-                    size = 40.dp,
-                    iconSize = 20.dp,
-                )
+                RowBadge(icon, turn = index)
                 Spacer(Modifier.width(14.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
@@ -278,17 +259,12 @@ fun ConnectedSwitchRow(
     modifier: Modifier = Modifier,
     summary: String? = null,
     icon: ImageVector? = null,
-    tone: ExpressiveTone = ExpressiveTone.PRIMARY,
+    @Suppress("UNUSED_PARAMETER") tone: ExpressiveTone = ExpressiveTone.PRIMARY,
     enabled: Boolean = true,
 ) {
     val haptic = rememberHaptic()
     val colors = MaterialTheme.colorScheme
-    val isDark = isSystemInDarkTheme()
-    val tonePair = rememberTonePair(tone)
     val shape = connectedItemShape(index, count)
-    val badgeBg = if (isDark) tonePair.badge else tonePair.container
-    val badgeFg = if (isDark) tonePair.onBadge else tonePair.onContainer
-    val inactiveBadgeBg = if (isDark) colors.surfaceContainerHighest else colors.surfaceContainerHigh
     val toggle = { next: Boolean ->
         haptic(if (next) Haptic.TOGGLE_ON else Haptic.TOGGLE_OFF)
         onCheckedChange(next)
@@ -312,14 +288,7 @@ fun ConnectedSwitchRow(
             verticalAlignment = Alignment.CenterVertically,
         ) {
             if (icon != null) {
-                CookieIconBadge(
-                    icon = icon,
-                    containerColor = if (checked && enabled) badgeBg else inactiveBadgeBg,
-                    iconTint = if (checked && enabled) badgeFg else colors.onSurfaceVariant,
-                    lobes = tone.cookieLobes,
-                    size = 40.dp,
-                    iconSize = 20.dp,
-                )
+                RowBadge(icon, turn = index)
                 Spacer(Modifier.width(14.dp))
             }
             Column(modifier = Modifier.weight(1f)) {
