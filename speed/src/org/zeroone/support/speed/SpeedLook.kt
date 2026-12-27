@@ -42,6 +42,9 @@ enum class SpeedCount { TOTAL, DOWNLOAD, UPLOAD }
 
 enum class SpeedArrow { ARROW, CHEVRON, DROP }
 
+/** Where the indicator is: with the status icons at the end, or beside the clock at the start. */
+enum class SpeedSide { END, START }
+
 /** Bytes a second in both ways. */
 data class SpeedSample(val down: Long, val up: Long) {
     fun of(count: SpeedCount): Long =
@@ -79,6 +82,7 @@ data class SpeedLook(
     val interval: Int = 1,
     /** Percent */
     val size: Int = 100,
+    val side: SpeedSide = SpeedSide.END,
 ) {
     /** What decides whether there is anything to show. */
     fun shown(sample: SpeedSample): Long = sample.of(if (style.countsOne) count else SpeedCount.TOTAL)
@@ -93,8 +97,9 @@ data class SpeedLook(
         const val STEADY = "status_bar_network_speed_steady"
         const val INTERVAL = "status_bar_network_speed_interval"
         const val SIZE = "status_bar_network_speed_size"
+        const val SIDE = "status_bar_network_speed_side"
 
-        val KEYS = arrayOf(STYLE, COUNT, ARROW, THEMED, BITS, BOLD, STEADY, INTERVAL, SIZE)
+        val KEYS = arrayOf(STYLE, COUNT, ARROW, THEMED, BITS, BOLD, STEADY, INTERVAL, SIZE, SIDE)
 
         const val MIN_SIZE = 80
         const val MAX_SIZE = 125
@@ -112,6 +117,7 @@ data class SpeedLook(
                 steady = get(STEADY, 1) != 0,
                 interval = get(INTERVAL, 1).coerceIn(1, MAX_INTERVAL),
                 size = get(SIZE, 100).coerceIn(MIN_SIZE, MAX_SIZE),
+                side = SpeedSide.entries.getOrElse(get(SIDE, 0)) { SpeedSide.END },
             )
     }
 }
