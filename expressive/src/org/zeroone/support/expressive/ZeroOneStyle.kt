@@ -124,12 +124,18 @@ private const val DARK_ENOUGH = 0.1f
 
 /**
  * The colors of a field on [container], a color of the system. Those may be bright in the dark theme
- * as well, and a field that large would dazzle: it gets a dark shade of the same hue there.
+ * as well, and a field that large would dazzle: it gets a dark shade of the same hue there. Whatever
+ * the system comes up with, text has a contrast of 4.5:1 and the accent one of 3:1.
  */
 fun fieldColors(container: Color, content: Color, accent: Color, dark: Boolean): FieldColors {
-    fun on(ground: Color, ink: Color) = FieldColors(ground, ink, lerp(ink, ground, 0.22f), accent)
+    fun on(ground: Color, ink: Color) = FieldColors(
+        container = ground,
+        content = ink,
+        muted = ensureContrast(lerp(ink, ground, 0.22f), ground),
+        accent = ensureContrast(accent, ground, minRatio = 3f),
+    )
     val light = container.luminance()
-    if (!dark || light <= DARK_ENOUGH) return on(container, content)
+    if (!dark || light <= DARK_ENOUGH) return on(container, ensureContrast(content, container))
     // Colors are mixed in Oklab: black keeps the hue, and the luminance goes with the cube
     val ground = lerp(container, Color.Black, 1f - (DARK_FIELD / light).pow(1f / 3f))
     return on(ground, ensureContrast(lerp(container, Color.White, 0.55f), ground, minRatio = 7f))

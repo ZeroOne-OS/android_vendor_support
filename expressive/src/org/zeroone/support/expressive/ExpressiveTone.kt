@@ -57,14 +57,20 @@ private fun contrastRatio(fg: Color, bg: Color): Float {
     return maxOf(a, b) / minOf(a, b)
 }
 
+private val DARK_ENDS = listOf(Color(0xFF0E1118), Color.Black)
+private val BRIGHT_ENDS = listOf(Color(0xFFF6F7FB), Color.White)
+
 internal fun ensureContrast(fg: Color, bg: Color, minRatio: Float = 4.5f): Color {
     if (contrastRatio(fg, bg) >= minRatio) return fg
-    val target = if (bg.luminance() > 0.45f) Color(0xFF0E1118) else Color(0xFFF6F7FB)
-    for (step in 1..20) {
-        val candidate = lerp(fg, target, step / 20f)
-        if (contrastRatio(candidate, bg) >= minRatio) return candidate
+    val dark = darkIconsOn(bg)
+    // A little off black and white, unless only those are enough
+    for (target in if (dark) DARK_ENDS else BRIGHT_ENDS) {
+        for (step in 1..20) {
+            val candidate = lerp(fg, target, step / 20f)
+            if (contrastRatio(candidate, bg) >= minRatio) return candidate
+        }
     }
-    return target
+    return if (dark) Color.Black else Color.White
 }
 
 private fun hslColor(hue: Float, saturation: Float, lightness: Float): Color {
