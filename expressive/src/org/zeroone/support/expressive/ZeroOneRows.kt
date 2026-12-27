@@ -394,7 +394,8 @@ fun ZeroOneRow(
 }
 
 /**
- * Turns something on or off. With [onOpen] the row opens a page and only the switch switches.
+ * Turns something on or off. With [onOpen] the row opens a page and only the switch switches;
+ * [leading] stands where the icon would.
  */
 @Composable
 fun ZeroOneSwitchRow(
@@ -406,6 +407,7 @@ fun ZeroOneSwitchRow(
     icon: ImageVector? = null,
     painter: Painter? = null,
     enabled: Boolean = true,
+    leading: (@Composable () -> Unit)? = null,
     onOpen: (() -> Unit)? = null,
 ) {
     val haptic = rememberHaptic()
@@ -418,7 +420,7 @@ fun ZeroOneSwitchRow(
             haptic(Haptic.CLICK)
             onOpen()
         }
-        RowScaffold(title, summary, modifier.then(open), icon, painter, enabled, mono = false) {
+        RowScaffold(title, summary, modifier.then(open), icon, painter, enabled, mono = false, leading = leading) {
             ExpressiveSwitch(
                 checked = checked,
                 onCheckedChange = change,
@@ -434,7 +436,7 @@ fun ZeroOneSwitchRow(
             role = Role.Switch,
             onValueChange = change,
         )
-        RowScaffold(title, summary, modifier.then(toggle), icon, painter, enabled, mono = false) {
+        RowScaffold(title, summary, modifier.then(toggle), icon, painter, enabled, mono = false, leading = leading) {
             ExpressiveSwitch(checked = checked, onCheckedChange = null, enabled = enabled)
         }
     }
