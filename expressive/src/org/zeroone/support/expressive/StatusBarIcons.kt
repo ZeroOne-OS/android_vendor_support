@@ -41,9 +41,11 @@ private fun Window.updateStatusBarIcons() {
 /**
  * Makes the icons of the status bar as dark or as bright as [ink], the text on [ground]. The theme
  * cannot tell: a field of color may be bright in the dark theme, where white icons vanish on it.
+ * A [ZeroOnePage] does this itself; a page of another kind, such as a photo over the whole display,
+ * has to call it.
  */
 @Composable
-internal fun StatusBarIcons(ground: Color, ink: Color) {
+fun StatusBarIcons(ground: Color, ink: Color) {
     val context = LocalContext.current
     val window = remember(context) { context.window() } ?: return
     val configuration = LocalConfiguration.current
