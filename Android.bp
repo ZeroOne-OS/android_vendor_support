@@ -74,6 +74,14 @@ java_library {
     sdk_version: "current",
 }
 
+// The network speed indicator, drawn by SystemUI and by the preview in ZeroOne Hub.
+java_library {
+    name: "ZeroOneSpeedArt",
+    srcs: ["speed/src/**/*.kt"],
+    static_libs: ["kotlin-stdlib"],
+    sdk_version: "current",
+}
+
 // Shared color roles and layout helpers for the ZeroOne apps (Dialer, Contacts, Messaging,
 // Gallery). Plain Java against the public SDK so any of them can link it.
 java_library {
