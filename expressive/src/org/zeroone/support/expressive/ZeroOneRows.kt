@@ -16,12 +16,14 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -35,6 +37,7 @@ import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
+import androidx.compose.material.icons.rounded.Check
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -57,12 +60,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Density
@@ -288,6 +293,7 @@ private fun RowScaffold(
     painter: Painter?,
     enabled: Boolean,
     mono: Boolean,
+    leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)?,
 ) {
     val colors = MaterialTheme.colorScheme
@@ -297,12 +303,12 @@ private fun RowScaffold(
             .rowGround(rememberGrounds().row)
             .then(modifier)
             .alpha(if (enabled) 1f else 0.45f)
-            .defaultMinSize(minHeight = if (icon != null || painter != null) 68.dp else 60.dp)
+            .defaultMinSize(minHeight = if (icon != null || painter != null || leading != null) 68.dp else 60.dp)
             .padding(horizontal = 16.dp, vertical = 11.dp),
         verticalAlignment = Alignment.CenterVertically,
         horizontalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        if (icon != null || painter != null) RowBadge(icon, painter)
+        if (leading != null) leading() else if (icon != null || painter != null) RowBadge(icon, painter)
         Column(modifier = Modifier.weight(1f), verticalArrangement = Arrangement.spacedBy(1.dp)) {
             Text(text = title, style = MaterialTheme.typography.titleMedium, color = colors.onSurface)
             if (!summary.isNullOrBlank()) {
@@ -322,8 +328,8 @@ private fun RowScaffold(
 }
 
 /**
- * Opens a page or runs something. [value] is what the setting is set to now; [trailing] stands
- * where the arrow would.
+ * Opens a page or runs something. [value] is what the setting is set to now; [leading] stands where
+ * the icon would, [trailing] where the arrow would.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -337,6 +343,7 @@ fun ZeroOneRow(
     enabled: Boolean = true,
     mono: Boolean = false,
     chevron: ImageVector? = Icons.AutoMirrored.Rounded.KeyboardArrowRight,
+    leading: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
     onClick: (() -> Unit)? = null,
@@ -362,7 +369,7 @@ fun ZeroOneRow(
             },
         )
     }
-    RowScaffold(title, summary, modifier.then(click), icon, painter, enabled, mono) {
+    RowScaffold(title, summary, modifier.then(click), icon, painter, enabled, mono, leading) {
         if (!value.isNullOrBlank()) {
             Text(
                 text = value,
@@ -433,7 +440,10 @@ fun ZeroOneSwitchRow(
     }
 }
 
-/** One of two to four choices next to each other. The chosen one turns into a pill. */
+/**
+ * One of two to four choices next to each other. The chosen one turns into a pill. Where a word
+ * would not fit, with long names or large text, the choices wrap instead.
+ */
 @Composable
 fun <T> ZeroOneSegments(
     options: List<Pair<T, String>>,
@@ -443,27 +453,47 @@ fun <T> ZeroOneSegments(
     ground: Color = rememberGrounds().well,
     onSelect: (T) -> Unit,
 ) {
-    Row(
-        modifier = modifier
-            .fillMaxWidth()
-            .height(IntrinsicSize.Min)
-            .alpha(if (enabled) 1f else 0.45f)
-            .selectableGroup(),
-        horizontalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        options.forEach { (value, label) ->
-            Choice(
-                label = label,
-                selected = value == selected,
-                enabled = enabled,
-                ground = ground,
-                minHeight = 52.dp,
-                sidePadding = 6.dp,
-                modifier = Modifier.weight(1f).fillMaxHeight(),
-            ) { onSelect(value) }
+    val measurer = rememberTextMeasurer()
+    val style = MaterialTheme.typography.labelLarge
+    val density = LocalDensity.current
+    BoxWithConstraints(modifier = modifier.fillMaxWidth()) {
+        val fits = remember(options.map { it.second }, maxWidth, style, density) {
+            val room = with(density) {
+                ((maxWidth - SEGMENT_GAP * (options.size - 1)) / options.size - SEGMENT_SIDE * 2).toPx()
+            }
+            options.all { (_, label) ->
+                label.split(' ').all { measurer.measure(it, style).size.width <= room }
+            }
+        }
+        if (!fits) {
+            ZeroOneChips(options, selected, enabled = enabled, ground = ground, onSelect = onSelect)
+            return@BoxWithConstraints
+        }
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(IntrinsicSize.Min)
+                .alpha(if (enabled) 1f else 0.45f)
+                .selectableGroup(),
+            horizontalArrangement = Arrangement.spacedBy(SEGMENT_GAP),
+        ) {
+            options.forEach { (value, label) ->
+                Choice(
+                    label = label,
+                    selected = value == selected,
+                    enabled = enabled,
+                    ground = ground,
+                    minHeight = 52.dp,
+                    sidePadding = SEGMENT_SIDE,
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                ) { onSelect(value) }
+            }
         }
     }
 }
+
+private val SEGMENT_GAP = 4.dp
+private val SEGMENT_SIDE = 6.dp
 
 /** A choice on its own or among others that wrap. */
 @Composable
@@ -578,5 +608,170 @@ private fun Choice(
             maxLines = 3,
             overflow = TextOverflow.Ellipsis,
         )
+    }
+}
+
+/** One of a list of choices that need a line of explanation. */
+data class ZeroOneChoice<T>(
+    val value: T,
+    val title: String,
+    val summary: String? = null,
+    val icon: ImageVector? = null,
+)
+
+/** The chosen one says so with its color, its shape and a check mark, never with color alone. */
+@Composable
+fun <T> ZeroOneChoiceList(
+    choices: List<ZeroOneChoice<T>>,
+    selected: T,
+    modifier: Modifier = Modifier,
+    enabled: (T) -> Boolean = { true },
+    onSelect: (T) -> Unit,
+) {
+    val haptic = rememberHaptic()
+    val colors = MaterialTheme.colorScheme
+    val animate = LocalAnimationsEnabled.current
+    val pick = rememberUndoable(
+        value = selected,
+        text = { value -> choices.firstOrNull { it.value == value }?.title.orEmpty() },
+        set = onSelect,
+    )
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .padding(if (LocalSegments.current != null) 6.dp else 0.dp)
+            .selectableGroup(),
+        verticalArrangement = Arrangement.spacedBy(2.dp),
+    ) {
+        choices.forEach { choice ->
+            val isSelected = choice.value == selected
+            val can = enabled(choice.value)
+            val ground by animateColorAsState(
+                targetValue = if (isSelected) colors.primary else colors.primary.copy(alpha = 0f),
+                animationSpec = expressiveSpring(animate),
+                label = "choice_ground",
+            )
+            val ink = if (isSelected) colors.onPrimary else colors.onSurface
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .alpha(if (can) 1f else 0.45f)
+                    .clip(RoundedCornerShape(24.dp))
+                    .background(ground)
+                    .selectable(selected = isSelected, enabled = can, role = Role.RadioButton) {
+                        if (!isSelected) {
+                            haptic(Haptic.CLICK)
+                            pick(choice.value)
+                        }
+                    }
+                    .defaultMinSize(minHeight = 54.dp)
+                    .padding(horizontal = 14.dp, vertical = 9.dp),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(14.dp),
+            ) {
+                if (choice.icon != null) {
+                    Icon(
+                        choice.icon,
+                        contentDescription = null,
+                        tint = if (isSelected) ink else colors.onSurfaceVariant,
+                        modifier = Modifier.size(24.dp),
+                    )
+                }
+                Column(Modifier.weight(1f)) {
+                    Text(choice.title, style = MaterialTheme.typography.titleMedium, color = ink)
+                    if (!choice.summary.isNullOrEmpty()) {
+                        Text(
+                            choice.summary,
+                            style = rowSummaryStyle(),
+                            color = if (isSelected) ink.copy(alpha = 0.86f) else colors.onSurfaceVariant,
+                        )
+                    }
+                }
+                if (isSelected) {
+                    Icon(Icons.Rounded.Check, contentDescription = null, tint = ink, modifier = Modifier.size(22.dp))
+                }
+            }
+        }
+    }
+}
+
+/** Choices as tiles with a picture and a name, [columns] in a row. */
+@Composable
+fun <T> ZeroOneChoiceGrid(
+    choices: List<ZeroOneChoice<T>>,
+    selected: T,
+    modifier: Modifier = Modifier,
+    columns: Int = 2,
+    enabled: Boolean = true,
+    onSelect: (T) -> Unit,
+) {
+    val haptic = rememberHaptic()
+    val colors = MaterialTheme.colorScheme
+    val well = rememberGrounds().well
+    val animate = LocalAnimationsEnabled.current
+    val pick = rememberUndoable(
+        value = selected,
+        text = { value -> choices.firstOrNull { it.value == value }?.title.orEmpty() },
+        set = onSelect,
+    )
+    Column(
+        modifier = modifier
+            .fillMaxWidth()
+            .alpha(if (enabled) 1f else 0.45f)
+            .padding(if (LocalSegments.current != null) 12.dp else 0.dp)
+            .selectableGroup(),
+        verticalArrangement = Arrangement.spacedBy(4.dp),
+    ) {
+        choices.chunked(columns).forEach { row ->
+            Row(
+                Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                horizontalArrangement = Arrangement.spacedBy(4.dp),
+            ) {
+                row.forEach { choice ->
+                    val isSelected = choice.value == selected
+                    val ground by animateColorAsState(
+                        targetValue = if (isSelected) colors.primary else well,
+                        animationSpec = expressiveSpring(animate),
+                        label = "tile_ground",
+                    )
+                    val corner by animateDpAsState(
+                        targetValue = if (isSelected) 28.dp else 12.dp,
+                        animationSpec = expressiveSpring(animate),
+                        label = "tile_corner",
+                    )
+                    val ink = if (isSelected) colors.onPrimary else colors.onSurface
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .fillMaxHeight()
+                            .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
+                            .background(ground)
+                            .selectable(selected = isSelected, enabled = enabled, role = Role.RadioButton) {
+                                if (!isSelected) {
+                                    haptic(Haptic.CLICK)
+                                    pick(choice.value)
+                                }
+                            }
+                            .defaultMinSize(minHeight = 84.dp)
+                            .padding(12.dp),
+                        horizontalAlignment = Alignment.CenterHorizontally,
+                        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
+                    ) {
+                        if (choice.icon != null) {
+                            Icon(choice.icon, contentDescription = null, tint = ink, modifier = Modifier.size(24.dp))
+                        }
+                        Text(
+                            choice.title,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = ink,
+                            textAlign = TextAlign.Center,
+                            maxLines = 2,
+                            overflow = TextOverflow.Ellipsis,
+                        )
+                    }
+                }
+                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
+            }
+        }
     }
 }

@@ -125,7 +125,6 @@ fun ZeroOneBarButton(
 private fun PageBar(
     title: String,
     onBack: (() -> Unit)?,
-    backLabel: String?,
     ground: Color,
     ink: Color,
     start: Dp,
@@ -144,7 +143,11 @@ private fun PageBar(
             horizontalArrangement = Arrangement.spacedBy(4.dp),
         ) {
             if (onBack != null) {
-                ZeroOneBarButton(Icons.AutoMirrored.Rounded.ArrowBack, backLabel, onClick = onBack)
+                ZeroOneBarButton(
+                    icon = Icons.AutoMirrored.Rounded.ArrowBack,
+                    contentDescription = systemText("action_bar_up_description", "Back"),
+                    onClick = onBack,
+                )
             }
             Text(
                 text = title,
@@ -159,6 +162,27 @@ private fun PageBar(
             actions()
         }
     }
+}
+
+/** The same bar for a page that is not a list of rows, such as a log that scrolls by itself. */
+@Composable
+fun ZeroOneTopBar(
+    title: String,
+    onBack: (() -> Unit)?,
+    actions: @Composable RowScope.() -> Unit = {},
+) {
+    val grounds = rememberGrounds()
+    val field = rememberFieldColors(LocalFieldTone.current)
+    val expressive = LocalZeroOneStyle.current == ZeroOneStyle.EXPRESSIVE
+    PageBar(
+        title = title,
+        onBack = onBack,
+        ground = if (expressive) grounds.page else field.container,
+        ink = if (expressive) MaterialTheme.colorScheme.onSurface else field.content,
+        start = SIDE,
+        end = SIDE,
+        actions = actions,
+    )
 }
 
 /** Lets an item of a padded list reach the edges of the window. */
@@ -223,7 +247,6 @@ private fun PageField(
 fun ZeroOnePage(
     title: String,
     onBack: (() -> Unit)?,
-    backLabel: String?,
     modifier: Modifier = Modifier,
     tone: FieldTone = LocalFieldTone.current,
     subtitle: String? = null,
@@ -250,7 +273,6 @@ fun ZeroOnePage(
             PageBar(
                 title = title,
                 onBack = onBack,
-                backLabel = backLabel,
                 ground = if (expressive) grounds.page else field.container,
                 ink = if (expressive) MaterialTheme.colorScheme.onSurface else field.content,
                 start = start,
