@@ -131,6 +131,7 @@ private fun PageBar(
     end: Dp,
     actions: @Composable RowScope.() -> Unit,
 ) {
+    StatusBarIcons(ground, ink)
     CompositionLocalProvider(LocalContentColor provides ink) {
         Row(
             modifier = Modifier
