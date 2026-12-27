@@ -9,6 +9,7 @@ import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.combinedClickable
@@ -34,6 +35,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.selection.toggleable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.rounded.KeyboardArrowRight
@@ -57,9 +59,11 @@ import androidx.compose.ui.draw.drawWithCache
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
@@ -241,7 +245,13 @@ private val BADGE_DEPTH = floatArrayOf(0.06f, 0.11f, 0.09f, 0.05f)
  * [turn] is the place in the group, for rows outside of a [SegmentedColumn].
  */
 @Composable
-fun RowBadge(icon: ImageVector?, painter: Painter? = null, size: Dp = 44.dp, turn: Int? = null) {
+fun RowBadge(
+    icon: ImageVector?,
+    painter: Painter? = null,
+    size: Dp = 44.dp,
+    turn: Int? = null,
+    picture: ImageBitmap? = null,
+) {
     val counter = LocalSegments.current
     val index = turn ?: remember(counter) { counter?.take() ?: 0 }
     val scheme = MaterialTheme.colorScheme
@@ -261,6 +271,15 @@ fun RowBadge(icon: ImageVector?, painter: Painter? = null, size: Dp = 44.dp, tur
     val badge = LocalIconBadgeShape.current
     val shape = rememberIconBadgeShape(badge, BADGE_LOBES[look], BADGE_DEPTH[look])
     val bare = badge == IconBadgeShape.NONE
+    if (picture != null) {
+        Image(
+            bitmap = picture,
+            contentDescription = null,
+            contentScale = ContentScale.Crop,
+            modifier = Modifier.size(size).clip(if (bare) CircleShape else shape),
+        )
+        return
+    }
     Box(
         modifier = Modifier.size(size).clip(shape).background(if (bare) Color.Transparent else ground),
         contentAlignment = Alignment.Center,
