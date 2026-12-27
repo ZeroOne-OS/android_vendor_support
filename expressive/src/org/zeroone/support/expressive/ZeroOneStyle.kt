@@ -37,6 +37,7 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.lerp
+import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -45,6 +46,7 @@ import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
+import kotlin.math.pow
 
 /** Settings.System: which look Settings and the ZeroOne apps wear. */
 const val KEY_APP_STYLE = "zeroone_app_style"
@@ -114,12 +116,30 @@ data class FieldColors(
     val accent: Color,
 )
 
+/** How bright a field gets in the dark theme, as relative luminance. */
+private const val DARK_FIELD = 0.062f
+
+/** A color up to this is dark enough for the dark theme as it is. */
+private const val DARK_ENOUGH = 0.1f
+
+/**
+ * The colors of a field on [container], a color of the system. Those may be bright in the dark theme
+ * as well, and a field that large would dazzle: it gets a dark shade of the same hue there.
+ */
+fun fieldColors(container: Color, content: Color, accent: Color, dark: Boolean): FieldColors {
+    fun on(ground: Color, ink: Color) = FieldColors(ground, ink, lerp(ink, ground, 0.22f), accent)
+    val light = container.luminance()
+    if (!dark || light <= DARK_ENOUGH) return on(container, content)
+    // Colors are mixed in Oklab: black keeps the hue, and the luminance goes with the cube
+    val ground = lerp(container, Color.Black, 1f - (DARK_FIELD / light).pow(1f / 3f))
+    return on(ground, ensureContrast(lerp(container, Color.White, 0.55f), ground, minRatio = 7f))
+}
+
 /** What a field says with its color. The first three follow the wallpaper, the last three do not. */
 enum class FieldTone { PRIMARY, TERTIARY, NEUTRAL, COOL, WARM, HOT }
 
 fun FieldTone.resolve(scheme: ColorScheme, dark: Boolean): FieldColors {
-    fun of(container: Color, content: Color, accent: Color) =
-        FieldColors(container, content, lerp(content, container, 0.22f), accent)
+    fun of(container: Color, content: Color, accent: Color) = fieldColors(container, content, accent, dark)
     return when (this) {
         FieldTone.PRIMARY -> of(scheme.primaryContainer, scheme.onPrimaryContainer, scheme.primary)
         FieldTone.TERTIARY -> of(scheme.tertiaryContainer, scheme.onTertiaryContainer, scheme.tertiary)

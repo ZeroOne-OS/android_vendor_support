@@ -57,7 +57,7 @@ private fun contrastRatio(fg: Color, bg: Color): Float {
     return maxOf(a, b) / minOf(a, b)
 }
 
-private fun ensureContrast(fg: Color, bg: Color, minRatio: Float = 4.5f): Color {
+internal fun ensureContrast(fg: Color, bg: Color, minRatio: Float = 4.5f): Color {
     if (contrastRatio(fg, bg) >= minRatio) return fg
     val target = if (bg.luminance() > 0.45f) Color(0xFF0E1118) else Color(0xFFF6F7FB)
     for (step in 1..20) {
