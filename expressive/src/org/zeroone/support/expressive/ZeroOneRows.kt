@@ -523,6 +523,54 @@ fun ZeroOneChip(
     )
 }
 
+/** Something that is on or off, as a chip among others: for a group of small switches. */
+@Composable
+fun ZeroOneToggleChip(
+    label: String,
+    checked: Boolean,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector? = null,
+    ground: Color = rememberGrounds().well,
+    onCheckedChange: (Boolean) -> Unit,
+) {
+    Choice(
+        label = label,
+        selected = checked,
+        enabled = enabled,
+        ground = ground,
+        minHeight = 46.dp,
+        sidePadding = 16.dp,
+        modifier = modifier,
+        icon = icon,
+        role = Role.Switch,
+    ) { onCheckedChange(!checked) }
+}
+
+/** Something to do, as a chip among others. */
+@Composable
+fun ZeroOneActionChip(
+    label: String,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true,
+    icon: ImageVector? = null,
+    ground: Color = rememberGrounds().well,
+    onClick: () -> Unit,
+) {
+    Choice(
+        label = label,
+        selected = false,
+        enabled = enabled,
+        ground = ground,
+        minHeight = 46.dp,
+        sidePadding = 16.dp,
+        modifier = modifier.alpha(if (enabled) 1f else 0.45f),
+        icon = icon,
+        role = Role.Button,
+        onClick = onClick,
+    )
+}
+
 /** One of many choices, as chips that wrap. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -557,6 +605,7 @@ private fun Choice(
     icon: ImageVector? = null,
     accent: Color = MaterialTheme.colorScheme.primary,
     onAccent: Color = MaterialTheme.colorScheme.onPrimary,
+    role: Role = Role.RadioButton,
     onClick: () -> Unit,
 ) {
     val haptic = rememberHaptic()
@@ -579,21 +628,45 @@ private fun Choice(
         animationSpec = expressiveSpring(animate),
         label = "choice_ink",
     )
+    val ripple = androidx.compose.material3.ripple(color = colors.onSurface)
     Row(
         modifier = modifier
             // A bouncy spring may overshoot below zero, which a corner cannot be
             .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
             .background(bg)
-            .selectable(
-                selected = selected,
-                interactionSource = source,
-                indication = androidx.compose.material3.ripple(color = colors.onSurface),
-                enabled = enabled,
-                role = Role.RadioButton,
-            ) {
-                haptic(Haptic.CLICK)
-                onClick()
-            }
+            .then(
+                when (role) {
+                    Role.Switch -> Modifier.toggleable(
+                        value = selected,
+                        interactionSource = source,
+                        indication = ripple,
+                        enabled = enabled,
+                        role = role,
+                    ) {
+                        haptic(if (it) Haptic.TOGGLE_ON else Haptic.TOGGLE_OFF)
+                        onClick()
+                    }
+                    Role.Button -> Modifier.clickable(
+                        interactionSource = source,
+                        indication = ripple,
+                        enabled = enabled,
+                        role = role,
+                    ) {
+                        haptic(Haptic.CLICK)
+                        onClick()
+                    }
+                    else -> Modifier.selectable(
+                        selected = selected,
+                        interactionSource = source,
+                        indication = ripple,
+                        enabled = enabled,
+                        role = role,
+                    ) {
+                        haptic(Haptic.CLICK)
+                        onClick()
+                    }
+                },
+            )
             .defaultMinSize(minHeight = minHeight)
             .padding(horizontal = sidePadding, vertical = 8.dp),
         verticalAlignment = Alignment.CenterVertically,
@@ -695,7 +768,13 @@ fun <T> ZeroOneChoiceList(
     }
 }
 
-/** Choices as tiles with a picture and a name, [columns] in a row. */
+/**
+ * Choices as tiles with a picture and a name, [columns] in a row.
+ *
+ * @param ground what the tiles are made of: the well on a row, the row color on the page itself
+ * @param toast whether a choice can be taken back from the message at the bottom
+ * @param picture draws a choice in the color it is given, in place of its icon
+ */
 @Composable
 fun <T> ZeroOneChoiceGrid(
     choices: List<ZeroOneChoice<T>>,
@@ -703,75 +782,109 @@ fun <T> ZeroOneChoiceGrid(
     modifier: Modifier = Modifier,
     columns: Int = 2,
     enabled: Boolean = true,
+    ground: Color = rememberGrounds().well,
+    toast: Boolean = true,
+    picture: (@Composable (ZeroOneChoice<T>, Color) -> Unit)? = null,
     onSelect: (T) -> Unit,
 ) {
     val haptic = rememberHaptic()
     val colors = MaterialTheme.colorScheme
-    val well = rememberGrounds().well
     val animate = LocalAnimationsEnabled.current
-    val pick = rememberUndoable(
+    val narrow = columns >= 4
+    val undoable = rememberUndoable(
         value = selected,
         text = { value -> choices.firstOrNull { it.value == value }?.title.orEmpty() },
         set = onSelect,
     )
-    Column(
-        modifier = modifier
-            .fillMaxWidth()
-            .alpha(if (enabled) 1f else 0.45f)
-            .padding(if (LocalSegments.current != null) 12.dp else 0.dp)
-            .selectableGroup(),
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        choices.chunked(columns).forEach { row ->
-            Row(
-                Modifier.fillMaxWidth().height(IntrinsicSize.Min),
-                horizontalArrangement = Arrangement.spacedBy(4.dp),
-            ) {
-                row.forEach { choice ->
-                    val isSelected = choice.value == selected
-                    val ground by animateColorAsState(
-                        targetValue = if (isSelected) colors.primary else well,
-                        animationSpec = expressiveSpring(animate),
-                        label = "tile_ground",
-                    )
-                    val corner by animateDpAsState(
-                        targetValue = if (isSelected) 28.dp else 12.dp,
-                        animationSpec = expressiveSpring(animate),
-                        label = "tile_corner",
-                    )
-                    val ink = if (isSelected) colors.onPrimary else colors.onSurface
-                    Column(
-                        modifier = Modifier
-                            .weight(1f)
-                            .fillMaxHeight()
-                            .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
-                            .background(ground)
-                            .selectable(selected = isSelected, enabled = enabled, role = Role.RadioButton) {
-                                if (!isSelected) {
-                                    haptic(Haptic.CLICK)
-                                    pick(choice.value)
-                                }
-                            }
-                            .defaultMinSize(minHeight = 84.dp)
-                            .padding(12.dp),
-                        horizontalAlignment = Alignment.CenterHorizontally,
-                        verticalArrangement = Arrangement.spacedBy(8.dp, Alignment.CenterVertically),
-                    ) {
-                        if (choice.icon != null) {
-                            Icon(choice.icon, contentDescription = null, tint = ink, modifier = Modifier.size(24.dp))
-                        }
-                        Text(
-                            choice.title,
-                            style = MaterialTheme.typography.titleSmall,
-                            color = ink,
-                            textAlign = TextAlign.Center,
-                            maxLines = 2,
-                            overflow = TextOverflow.Ellipsis,
+    val pick = if (toast) undoable else onSelect
+    val inset = if (LocalSegments.current != null) 12.dp else 0.dp
+    val measurer = rememberTextMeasurer()
+    val density = LocalDensity.current
+    val label = MaterialTheme.typography.labelLarge.copy(fontSize = 13.sp, lineHeight = 15.sp)
+    BoxWithConstraints(modifier = modifier.fillMaxWidth().padding(inset)) {
+        // Four tiles in a row are narrow: a word stays in one piece, so all names get smaller
+        val small = remember(choices.map { it.title }, maxWidth, density, label) {
+            val room = with(density) { ((maxWidth - TILE_GAP * (columns - 1)) / columns - 8.dp).toPx() }
+            val words = choices.flatMap { it.title.split(' ', '-') }
+            val sizes = if (narrow) listOf(13f, 12f, 11f, 10f, 9f) else listOf(13f)
+            sizes.map { label.copy(fontSize = it.sp) }.let { styles ->
+                styles.firstOrNull { style -> words.all { measurer.measure(it, style).size.width <= room } }
+                    ?: styles.last()
+            }
+        }
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .alpha(if (enabled) 1f else 0.45f)
+                .selectableGroup(),
+            verticalArrangement = Arrangement.spacedBy(TILE_GAP),
+        ) {
+            choices.chunked(columns).forEach { row ->
+                Row(
+                    Modifier.fillMaxWidth().height(IntrinsicSize.Min),
+                    horizontalArrangement = Arrangement.spacedBy(TILE_GAP),
+                ) {
+                    row.forEach { choice ->
+                        val isSelected = choice.value == selected
+                        val tile by animateColorAsState(
+                            targetValue = if (isSelected) colors.primary else ground,
+                            animationSpec = expressiveSpring(animate),
+                            label = "tile_ground",
                         )
+                        val corner by animateDpAsState(
+                            targetValue = if (isSelected) 28.dp else 12.dp,
+                            animationSpec = expressiveSpring(animate),
+                            label = "tile_corner",
+                        )
+                        val ink = if (isSelected) colors.onPrimary else colors.onSurface
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .fillMaxHeight()
+                                .clip(RoundedCornerShape(corner.coerceAtLeast(0.dp)))
+                                .background(tile)
+                                .selectable(selected = isSelected, enabled = enabled, role = Role.RadioButton) {
+                                    if (!isSelected) {
+                                        haptic(Haptic.CLICK)
+                                        pick(choice.value)
+                                    }
+                                }
+                                .defaultMinSize(minHeight = 84.dp)
+                                .padding(horizontal = if (narrow) 4.dp else 12.dp, vertical = if (narrow) 6.dp else 12.dp),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(if (narrow) 6.dp else 8.dp, Alignment.CenterVertically),
+                        ) {
+                            if (picture != null) {
+                                picture(choice, ink)
+                            } else if (choice.icon != null) {
+                                Icon(choice.icon, contentDescription = null, tint = ink, modifier = Modifier.size(24.dp))
+                            }
+                            if (narrow) {
+                                Text(
+                                    choice.title,
+                                    style = small,
+                                    color = ink,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            } else {
+                                Text(
+                                    choice.title,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = ink,
+                                    textAlign = TextAlign.Center,
+                                    maxLines = 2,
+                                    overflow = TextOverflow.Ellipsis,
+                                )
+                            }
+                        }
                     }
+                    repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
                 }
-                repeat(columns - row.size) { Spacer(Modifier.weight(1f)) }
             }
         }
     }
 }
+
+private val TILE_GAP = 4.dp

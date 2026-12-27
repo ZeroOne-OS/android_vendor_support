@@ -191,6 +191,7 @@ fun <T> rememberUndoable(value: T, text: @Composable (T) -> String, set: (T) -> 
  * at the bottom. The bar makes way for a keyboard.
  *
  * @param key the page in front; an undo belongs to the page that offered it
+ * @param barWhileTyping whether the bar stays above a keyboard, as a search field must
  */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
@@ -198,6 +199,7 @@ fun ZeroOneFrame(
     key: Any?,
     modifier: Modifier = Modifier,
     bottomBar: (@Composable () -> Unit)? = null,
+    barWhileTyping: Boolean = false,
     content: @Composable () -> Unit,
 ) {
     val toast = remember { ZeroOneToastState() }
@@ -211,7 +213,7 @@ fun ZeroOneFrame(
                 horizontalAlignment = Alignment.CenterHorizontally,
             ) {
                 ZeroOneToastHost(toast, Modifier.padding(horizontal = 12.dp))
-                if (bottomBar != null && !typing) {
+                if (bottomBar != null && (barWhileTyping || !typing)) {
                     bottomBar()
                 } else {
                     Spacer(Modifier.navigationBarsPadding().height(12.dp))
