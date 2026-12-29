@@ -97,3 +97,11 @@ java_library {
     srcs: ["appstyle/src/**/*.java"],
     sdk_version: "current",
 }
+
+// The 5G standalone switch: what Settings and SystemUI say to the provider of the device.
+java_library {
+    name: "ZeroOneNrSa",
+    srcs: ["nrsa/src/**/*.kt"],
+    static_libs: ["kotlin-stdlib"],
+    sdk_version: "current",
+}
