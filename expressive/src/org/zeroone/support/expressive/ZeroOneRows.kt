@@ -261,11 +261,12 @@ fun RowBadge(
     val (ground, ink) = if (!expressive) {
         field.container to field.content
     } else {
-        when (look) {
+        // Only the accents: in every theme these three are about as bright as each other. The text
+        // colors of the containers are not, some themes have them black in the dark.
+        when (index.mod(3)) {
             0 -> scheme.primary to scheme.onPrimary
             1 -> scheme.tertiary to scheme.onTertiary
-            2 -> scheme.onPrimaryContainer to scheme.primaryContainer
-            else -> scheme.onTertiaryContainer to scheme.tertiaryContainer
+            else -> scheme.secondary to scheme.onSecondary
         }
     }
     val badge = LocalIconBadgeShape.current
