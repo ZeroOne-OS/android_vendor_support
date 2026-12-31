@@ -150,7 +150,7 @@ private fun PageBar(
                     onClick = onBack,
                 )
             }
-            Text(
+            BrandText(
                 text = title,
                 style = MaterialTheme.typography.titleLarge,
                 maxLines = 2,
@@ -347,7 +347,7 @@ fun ZeroOnePage(
 @Composable
 fun FieldTitle(text: String, modifier: Modifier = Modifier) {
     val expressive = LocalZeroOneStyle.current == ZeroOneStyle.EXPRESSIVE
-    Text(
+    BrandText(
         text = text,
         style = MaterialTheme.typography.displaySmall.copy(
             fontSize = if (expressive) 32.sp else 30.sp,
